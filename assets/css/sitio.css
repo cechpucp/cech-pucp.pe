@@ -1,0 +1,244 @@
+/* Diseño de la página del CECH.
+   Manda el rojo del logo (#912324), sobre blanco. */
+@font-face{font-family:"Alegreya Sans";font-weight:400;font-display:swap;src:url(../fonts/alegreya-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:500;font-display:swap;src:url(../fonts/alegreya-sans-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:800;font-display:swap;src:url(../fonts/alegreya-sans-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:900;font-display:swap;src:url(../fonts/alegreya-sans-latin-900-normal.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:400;font-display:swap;src:url(../fonts/alegreya-sans-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1EFF}
+
+:root{
+  --rojo:#912324;
+  --claro:#f3f2f2;
+  --tinta:#262122;
+  --gris:#5f595a;
+  --linea:rgb(38 33 34 / .2);
+  --margen:clamp(20px,5vw,80px);
+  --aire:clamp(64px,8vw,120px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--tinta);font:400 19px/1.55 "Alegreya Sans","Trebuchet MS",sans-serif;font-variant-numeric:lining-nums}
+img{display:block;max-width:100%}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-weight:900;line-height:1.02;letter-spacing:-.012em;text-wrap:balance}
+h1{font-size:clamp(44px,6.6vw,96px)}
+h2{font-size:clamp(34px,4.2vw,60px)}
+h1,h2{color:var(--rojo)}
+.franja h2,.pie h2{color:inherit}
+h3{font-size:clamp(23px,2vw,29px);line-height:1.12;font-weight:800}
+p{max-width:62ch;text-wrap:pretty}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
+[hidden]{display:none!important}
+.ancho{padding-inline:var(--margen);max-width:1520px;margin-inline:auto}
+main>section{padding-block:var(--aire)}
+.credito{font-size:14px;color:var(--gris);line-height:1.35}
+
+/* Botones: dicen lo que pasa al tocarlos */
+.btn{display:inline-block;border:2px solid var(--rojo);padding:11px 22px 12px;font-weight:800;font-size:18px;line-height:1.2;text-decoration:none;color:var(--rojo);background:none;cursor:pointer;font-family:inherit}
+.btn:hover{background:var(--rojo);color:#fff}
+.btn-lleno{background:var(--rojo);color:#fff}
+.btn-lleno:hover{background:var(--tinta);border-color:var(--tinta)}
+.franja .btn{background:#fff;border-color:#fff;color:var(--rojo)}
+.franja .btn:hover{background:var(--tinta);border-color:var(--tinta);color:#fff}
+.acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+
+.saltar{position:absolute;left:-9999px;z-index:9;background:var(--rojo);color:#fff;padding:12px 18px}
+.saltar:focus{left:12px;top:12px}
+
+/* Cabecera */
+.cabecera{padding-block:16px;display:flex;align-items:center;gap:32px;position:relative;z-index:5}
+.marca{display:flex;align-items:center;gap:14px;text-decoration:none;font-weight:800;font-size:21px;line-height:1.05;margin-right:auto}
+.marca img{height:52px;width:auto}
+.navlinks{display:flex;align-items:center;gap:clamp(16px,2.2vw,32px);font-weight:500}
+.navlinks a{text-decoration:none;padding-block:6px;border-bottom:3px solid transparent}
+.navlinks a:hover,.navlinks a.active{border-color:var(--rojo)}
+.menu-btn{display:none}
+
+/* Portada: el sello del Círculo se abre como una puerta. Las tres piezas son el logo oficial, cortado. */
+main>.portada{padding-block:0 clamp(44px,5vw,72px)}
+.puerta{--alto:clamp(200px,min(43vw,60dvh),640px);--media:calc(var(--alto)*.469);--hueco:clamp(8px,1.2vw,18px);display:grid;grid-template-columns:var(--media) minmax(0,1fr) var(--media);gap:var(--hueco);height:var(--alto);overflow:hidden;padding-inline:var(--hueco)}
+.puerta img{height:100%;width:100%}
+.puerta-centro{position:relative;height:var(--alto)}
+.puerta-centro .foto{object-fit:cover;object-position:60% 72%}
+.puerta-centro .letras{position:absolute;inset:0;margin:auto;width:calc(var(--alto)*.224);max-width:none;opacity:0}
+@media(prefers-reduced-motion:no-preference){
+  .puerta{--corre:calc(50vw - var(--alto)*.112 - var(--media) - var(--hueco));--t:1.5s .7s cubic-bezier(.7,0,.15,1) backwards}
+  .puerta>img:first-child{animation:abre-izq var(--t)}
+  .puerta>img:last-child{animation:abre-der var(--t)}
+  .puerta .foto{animation:abre-foto var(--t)}
+  .puerta .letras{animation:letras .5s .7s ease-in backwards}
+}
+@keyframes abre-izq{from{transform:translateX(var(--corre))}}
+@keyframes abre-der{from{transform:translateX(calc(var(--corre)*-1))}}
+@keyframes abre-foto{from{clip-path:inset(0 50%)}to{clip-path:inset(0)}}
+@keyframes letras{from{opacity:1}}
+.portada-texto{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(24px,5vw,88px);align-items:end;padding-top:clamp(26px,3.4vw,52px)}
+.portada-texto p{font-size:clamp(20px,1.7vw,25px);line-height:1.42}
+.portada .credito{padding-top:10px;text-align:right}
+
+/* Convocatorias */
+main>.franja{background:var(--rojo);color:#fff;padding-block:clamp(40px,5vw,72px)}
+.franja :focus-visible{outline-color:#fff}
+.llamado{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:start}
+.llamado+.llamado{margin-top:48px;padding-top:48px;border-top:1px solid rgb(255 255 255 / .3)}
+.plazo{display:flex;align-items:baseline;gap:.22em;font-weight:900;font-size:clamp(64px,9vw,140px);line-height:.82;letter-spacing:-.03em;white-space:nowrap}
+.plazo small{display:block;font-size:max(.2em,18px);font-weight:500;letter-spacing:0;line-height:1.3;margin-top:.35em;color:inherit}
+.plazo i{font-style:normal;font-size:.5em;font-weight:500;align-self:center}
+.llamado .estado{font-weight:500;margin-bottom:8px}
+.llamado h2,.llamado h3{font-size:clamp(28px,3vw,44px);margin-bottom:14px}
+.llamado p+p{margin-top:.6em}
+.llamado .btn{margin-top:22px}
+.lista-llamados .llamado{border-top:1px solid var(--linea);padding-block:44px;margin:0}
+.lista-llamados .plazo{color:var(--rojo);font-size:clamp(56px,6.4vw,96px)}
+.lista-llamados .cerrada .plazo{color:var(--gris)}
+.lista-llamados .cerrada{color:var(--gris)}
+
+/* Tres caracteres que se escriben al tocarlos, sobre la cuadrícula de práctica */
+.verbos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,64px);margin-top:clamp(36px,4vw,60px)}
+.cuadricula{display:block;width:100%;padding:0;border:2px solid var(--rojo);background:none;cursor:pointer;font:inherit}
+.cuadricula svg{display:block;width:100%;height:auto}
+.cuadricula .guia{stroke:#fff;stroke-width:4;stroke-dasharray:18 16;opacity:.42;fill:none}
+.cuadricula .fondo{fill:var(--rojo)}
+.cuadricula .trazo{fill:none;stroke:#fff;stroke-width:190;stroke-linecap:round;stroke-linejoin:round}
+.cuadricula:hover .fondo{fill:#7a1b1d}
+.pronuncia{display:flex;justify-content:space-between;gap:12px;font-size:17px;color:var(--gris);margin-top:10px}
+.verbos h3{font-size:clamp(28px,2.6vw,38px);margin:18px 0 8px}
+
+/* Lista con fecha grande */
+.cab-seccion{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(28px,3vw,44px)}
+.cab-seccion p{margin-top:14px}
+.fila{display:grid;grid-template-columns:clamp(84px,9vw,132px) minmax(0,1fr) clamp(150px,24vw,360px);gap:clamp(18px,3vw,48px);padding-block:30px;border-top:1px solid var(--linea);position:relative;align-items:start}
+.fila.sin-foto{grid-template-columns:clamp(84px,9vw,132px) minmax(0,1fr)}
+.fecha{font-weight:500;line-height:1.15;color:var(--rojo);font-size:19px}
+.fecha b{display:block;font-weight:900;font-size:clamp(48px,5.4vw,80px);line-height:.85;letter-spacing:-.03em;margin-bottom:8px}
+.fila h3{font-size:clamp(26px,2.7vw,40px);line-height:1.06}
+.fila h3 a{text-decoration:none}
+.fila h3 a::after{content:"";position:absolute;inset:0}
+.fila:hover h3 a{text-decoration:underline;text-decoration-thickness:2px}
+.fila .clase{margin-bottom:6px;color:var(--gris)}
+.fila .resumen{margin-top:12px}
+.fila img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top}
+
+.fila.mismo-dia{border-top-color:transparent;padding-top:6px}
+.fila.mismo-dia .fecha{visibility:hidden}
+.fila.mismo-dia>div:nth-child(2){border-top:1px solid var(--linea);padding-top:24px}
+
+/* Cuadernos: las portadas mandan */
+main>.estante{background:var(--claro)}
+.estante-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:clamp(32px,5vw,88px);align-items:end}
+.lomos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,30px)}
+.lomos a{display:block}
+.lomos img{width:100%;transition:transform .25s ease-out}
+.lomos a:hover img{transform:translateY(-10px)}
+.estante h2+p{margin-top:18px}
+
+.numeros{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,480px),1fr));gap:clamp(32px,4vw,64px)}
+.numero{display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr);gap:26px;align-items:start}
+.numero .tapa img{width:100%}
+.numero .clase,.numero .firma{font-size:17px;color:var(--gris)}
+.numero h3{margin:6px 0 10px}
+.numero .firma{margin-top:10px}
+.numero .acciones{margin-top:18px}
+.numero .btn{padding:8px 16px 9px;font-size:17px}
+
+/* Secciones y series */
+.par{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(24px,3.4vw,52px)}
+.par img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.par h3{font-size:clamp(28px,3vw,44px);margin:20px 0 10px}
+.par .credito{margin-top:8px}
+.par .btn{margin-top:20px}
+
+/* Portada de las páginas interiores */
+main>.titulo{padding-block:clamp(28px,4vw,56px) 0}
+.titulo-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:end}
+.titulo-grid p{margin-top:20px;font-size:21px;line-height:1.45}
+.titulo figure{margin:0}
+.titulo figure img{width:100%;height:clamp(220px,27vw,400px);object-fit:cover}
+.titulo figcaption{margin-top:8px}
+.titulo .largo{font-size:clamp(38px,4.7vw,68px)}
+
+/* Nosotros */
+.tab-bar,.filter-bar{display:flex;flex-wrap:wrap;gap:8px 30px;border-bottom:1px solid var(--linea);margin-bottom:clamp(32px,4vw,56px)}
+.tab-btn,.filter-btn{font:800 20px/1.2 "Alegreya Sans",sans-serif;color:var(--gris);background:none;border:0;border-bottom:4px solid transparent;padding:10px 0 12px;margin-bottom:-1px;cursor:pointer}
+.tab-btn:hover,.filter-btn:hover{color:var(--tinta)}
+.tab-btn.active,.filter-btn.active{color:var(--tinta);border-color:var(--rojo)}
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+.idea{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px clamp(24px,5vw,80px);padding-block:32px;border-top:1px solid var(--linea)}
+.idea:first-child{border:0;padding-top:0}
+.idea p{font-size:21px}
+.entrada{font-size:clamp(22px,2.1vw,29px);line-height:1.38;max-width:44ch;font-weight:500;margin-bottom:48px}
+.metas{display:grid;grid-template-columns:1fr 1fr;gap:40px clamp(28px,5vw,80px)}
+.metas p b{display:block;font-size:25px;font-weight:800;line-height:1.15;margin-bottom:6px}
+
+.origen{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,80px);align-items:center;padding-bottom:clamp(48px,5vw,80px)}
+.origen figure{margin:0}
+.origen img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.origen figcaption{margin-top:8px}
+.origen .entrada{margin:22px 0 0}
+.temas,.de-seccion{margin-top:clamp(56px,6vw,96px)}
+.temas-lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:36px clamp(24px,3vw,48px);margin-top:32px}
+.temas-lista b{font-size:clamp(84px,8vw,124px);line-height:1;font-weight:400;color:var(--rojo);font-family:"Kaiti SC",STKaiti,KaiTi,"Noto Serif SC","Songti SC",serif}
+.temas-lista span{margin-left:12px;color:var(--gris)}
+.temas-lista h3{margin:14px 0 6px}
+.de-seccion h2{margin-bottom:32px}
+
+/* Equipo */
+.team-card{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:6px 40px;align-items:baseline;border-top:1px solid var(--linea);padding-block:26px}
+.team-card h3{font-size:clamp(32px,4.4vw,64px);font-weight:900;line-height:1}
+.team-card .perfil{grid-column:1/-1}
+
+.autores{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:40px clamp(28px,4vw,64px)}
+.autores ul{list-style:none;padding:0;margin:8px 0 0}
+.autores li+li{margin-top:8px}
+
+/* Un texto */
+.lectura{max-width:760px;margin-inline:auto}
+.lectura h1{font-size:clamp(38px,5vw,68px);margin:8px 0 16px}
+.lectura>p{margin-top:1em;font-size:21px;max-width:none}
+.lectura .clase,.lectura .firma{color:var(--gris);margin-top:0;font-size:19px}
+.lectura img{margin-top:32px;width:100%;height:auto}
+.vacio{font-size:21px}
+
+/* Créditos */
+.creditos{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:40px 32px}
+.creditos img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.creditos h3{font-size:21px;margin:12px 0 6px}
+.creditos p{font-size:17px;line-height:1.4}
+.nota-creditos{margin-bottom:48px}
+
+/* Pie */
+.pie{background:var(--rojo);color:#fff;padding-block:clamp(48px,6vw,88px) 28px}
+.pie :focus-visible{outline-color:#fff}
+.pie h2{max-width:14ch}
+.pie-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px clamp(28px,6vw,100px);align-items:end}
+.contacto{display:grid;gap:10px;font-size:22px;font-weight:500;overflow-wrap:anywhere}
+.pie-fin{display:flex;flex-wrap:wrap;gap:6px 32px;justify-content:space-between;border-top:1px solid rgb(255 255 255 / .28);margin-top:56px;padding-top:20px;font-size:16px}
+
+@media(max-width:900px){
+  .menu-btn{display:block;font:800 18px/1 "Alegreya Sans",sans-serif;background:none;color:inherit;border:2px solid var(--rojo);padding:12px 16px;cursor:pointer}
+  .navlinks{display:none;position:absolute;inset:100% 0 auto;background:#fff;border-bottom:3px solid var(--rojo);padding:8px var(--margen) 24px;flex-direction:column;align-items:flex-start;gap:4px;font-size:24px}
+  .navlinks.open{display:flex}
+  .portada-texto,.titulo-grid,.estante-grid,.pie-grid,.idea,.origen{grid-template-columns:minmax(0,1fr);align-items:start}
+  .llamado{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:680px){
+  body{font-size:18px}
+  .marca{font-size:19px}.marca img{height:46px}
+  .verbos{grid-template-columns:minmax(0,1fr);gap:36px}
+  .verbo{display:grid;grid-template-columns:116px minmax(0,1fr);gap:0 18px}
+  .verbo .cuadricula{grid-row:1/3;align-self:start}
+  .verbos h3{margin-top:0}
+  .pronuncia{grid-column:1;flex-direction:column;gap:0;grid-row:3;margin-top:6px}
+  .verbo>p{grid-column:2;grid-row:2/4}
+  .metas,.team-card{grid-template-columns:minmax(0,1fr)}
+  .fila,.fila.sin-foto{grid-template-columns:74px minmax(0,1fr)}
+  .fila img{grid-column:2}
+  .numero{grid-template-columns:104px minmax(0,1fr);gap:18px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.lomos img{transition:none}}
+.titulo img[src$="leon.jpg"]{object-position:50% 12%}
+.filter-bar+div>.team-card:first-child{border-top:0;padding-top:0}
+.titulo img[src$="tlc-2025.jpg"]{height:auto;aspect-ratio:16/9}

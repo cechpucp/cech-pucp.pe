@@ -1,0 +1,308 @@
+/* Muestra en la página lo que está en el cuadro del Drive "CECH - Cuadro de la página web".
+   Para publicar NO se toca este archivo: se llena una fila del cuadro y se marca "Sí". */
+(function () {
+  "use strict";
+  const CUADRO = "1glTQPvi71tOZq18GilNyGlEnNvMqosqK45T9jxzVaUo";
+  const RAIZ = new URL("../../", document.currentScript.src).href;
+  const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto",
+    "setiembre", "octubre", "noviembre", "diciembre"];
+  // Dónde empiezan los títulos de cada hoja (arriba están las instrucciones).
+  const rangos = { Publicaciones: "A5:J", Eventos: "A5:H", Convocatorias: "A5:G", Equipo: "A5:E", Preguntas: "A5:C", Datos: "A1:B" };
+  const memoria = {};
+
+  // --- Lectura ---
+  function leerCSV(t) {
+    const filas = []; let fila = [], campo = "", dentro = false;
+    for (let i = 0; i < t.length; i++) {
+      const c = t[i];
+      if (dentro) {
+        if (c === '"') { if (t[i + 1] === '"') { campo += '"'; i++; } else dentro = false; }
+        else campo += c;
+      } else if (c === '"') dentro = true;
+      else if (c === ",") { fila.push(campo); campo = ""; }
+      else if (c === "\n") { fila.push(campo); filas.push(fila); fila = []; campo = ""; }
+      else if (c !== "\r") campo += c;
+    }
+    if (campo || fila.length) { fila.push(campo); filas.push(fila); }
+    return filas;
+  }
+  const simple = s => (s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+  function fecha(s) {
+    let m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(s || "");
+    if (m) return new Date(+m[3], m[2] - 1, +m[1]);
+    m = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(s || "");
+    return m ? new Date(+m[1], m[2] - 1, +m[3]) : null;
+  }
+  const MES = MESES.map(m => m.slice(0, 3));
+  const escrita = d => d ? d.getDate() + " de " + MESES[d.getMonth()] + " de " + d.getFullYear() : "";
+
+  function hoja(nombre) {
+    if (!memoria[nombre]) {
+      memoria[nombre] = fetch("https://docs.google.com/spreadsheets/d/" + CUADRO +
+        "/gviz/tq?tqx=out:csv&headers=1&range=" + rangos[nombre] +
+        "&sheet=" + encodeURIComponent(nombre))
+        .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+        .then(t => {
+          const [titulos, ...filas] = leerCSV(t);
+          // "¿Publicar?" -> publicar, "Texto completo" -> texto
+          const claves = titulos.map(k => simple(k).replace(/[^a-z ]/g, "").split(" ")[0]);
+          if (nombre === "Datos") return Object.fromEntries(filas.map(f => [f[0], (f[1] || "").trim()]));
+          return filas.map(f => {
+            const o = { hoja: nombre };
+            claves.forEach((k, i) => { if (k) o[k] = (f[i] || "").trim(); });
+            o.dia = fecha(o.fecha);
+            o.id = simple(o.titulo).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+            return o;
+          }).filter(o => simple(o.publicar) === "si");
+        });
+    }
+    return memoria[nombre];
+  }
+  const recientes = l => l.slice().sort((a, b) => (b.dia || 0) - (a.dia || 0));
+
+  // --- Armado (todo entra como texto, nunca como código) ---
+  function el(tag, clase, hijos) {
+    const e = document.createElement(tag);
+    if (clase) e.className = clase;
+    [].concat(hijos === undefined ? [] : hijos).forEach(h => h && e.append(h));
+    return e;
+  }
+  function direccion(s) {
+    if (!s || /^\s*(javascript|data|http):/i.test(s)) return "";
+    try {
+      const u = new URL(s, RAIZ);
+      return u.protocol === "https:" || u.href.startsWith(RAIZ) ? u.href : "";
+    } catch (e) { return ""; }
+  }
+  function direccionImagen(s) {
+    const m = /drive\.google\.com\/(?:file\/d\/|open\?id=)([\w-]+)/.exec(s || "");
+    return m ? "https://drive.google.com/thumbnail?id=" + m[1] + "&sz=w1200" : direccion(s);
+  }
+  function imagen(s, clase) {
+    const i = el("img", clase || "");
+    i.alt = ""; i.loading = "lazy";
+    i.src = direccionImagen(s) || RAIZ + "assets/images/web/paisaje.jpg";
+    i.onerror = () => { i.onerror = null; i.src = RAIZ + "assets/images/web/paisaje.jpg"; };
+    return i;
+  }
+  function enlace(href, clase, hijos) {
+    const a = el("a", clase, hijos); a.href = href;
+    if (!href.startsWith(RAIZ)) { a.target = "_blank"; a.rel = "noopener"; }
+    return a;
+  }
+  // Si hay texto se abre en la página; si no, va directo al enlace.
+  const destino = o => (!o.texto && direccion(o.enlace)) ||
+    RAIZ + "texto/?t=" + encodeURIComponent(o.id);
+  const etiqueta = o => o.tipo || "Evento";
+  const clase = o => etiqueta(o) + (o.seccion ? ", " + o.seccion : "");
+
+  // Una fila: fecha grande, título y, si tiene, su imagen.
+  function fila(o) {
+    return el("article", "fila" + (o.imagen ? "" : " sin-foto"), [
+      o.dia ? el("div", "fecha", [el("b", "", String(o.dia.getDate())), MES[o.dia.getMonth()] + " " + o.dia.getFullYear()]) : el("div"),
+      el("div", "", [
+        el("p", "clase", clase(o)),
+        el("h3", "", enlace(destino(o), "", o.titulo)),
+        o.resumen && el("p", "resumen", o.resumen),
+        o.autor && el("p", "clase", o.autor)
+      ]),
+      o.imagen && imagen(o.imagen)
+    ]);
+  }
+  // Si varias filas seguidas tienen el mismo día, la fecha sale solo en la primera.
+  function filas(l) {
+    return l.map((o, i) => {
+      const f = fila(o), antes = l[i - 1];
+      if (antes && o.dia && antes.dia && +o.dia === +antes.dia) f.classList.add("mismo-dia");
+      return f;
+    });
+  }
+  const vacio = t => el("p", "vacio", t);
+  // Llena la caja y muestra su sección; si no hay nada que mostrar, la sección no aparece.
+  function llenar(caja, tarjetas) {
+    caja.replaceChildren(...tarjetas);
+    const s = caja.closest("[data-vacia]");
+    if (s) s.hidden = !tarjetas.length;
+  }
+  // El día se calcula con la hora de Lima (UTC-5), sin importar desde dónde se abra la página.
+  function estado(o) {
+    const lima = new Date(Date.now() - 5 * 3600e3);
+    const hoy = new Date(lima.getUTCFullYear(), lima.getUTCMonth(), lima.getUTCDate());
+    if (o.cierra && hoy > o.cierra) return "Cerrada";
+    return o.abre && hoy < o.abre ? "Próxima" : "Abierta";
+  }
+  async function convocatorias() {
+    return (await hoja("Convocatorias"))
+      .map(o => Object.assign({}, o, { abre: fecha(o.abre), cierra: fecha(o.cierra) }))
+      .map(o => Object.assign(o, { estado: estado(o) }))
+      .sort((a, b) => (b.abre || 0) - (a.abre || 0));
+  }
+  // "11 a 24" en grande y el mes debajo. Si cruza de mes: "28 ene a 10 feb".
+  function plazo(o) {
+    if (!o.abre || !o.cierra) return null;
+    const junto = o.abre.getMonth() === o.cierra.getMonth();
+    const dia = d => el("span", "", [String(d.getDate()), el("small", "", (junto ? MESES : MES)[d.getMonth()])]);
+    const caja = el("div", "plazo", [dia(o.abre), el("i", "", "al"), dia(o.cierra)]);
+    caja.setAttribute("role", "img");
+    caja.setAttribute("aria-label", "Del " + escrita(o.abre) + " al " + escrita(o.cierra));
+    return caja;
+  }
+  function convocatoria(o, titulo) {
+    const url = direccion(o.enlace);
+    const corta = d => d.getDate() + " de " + MESES[d.getMonth()];
+    const dice = o.estado === "Abierta" ? "Abierta ahora" + (o.cierra ? ", hasta el " + corta(o.cierra) : "") :
+      o.estado === "Próxima" ? "Se abre el " + corta(o.abre) : "Cerrada" + (o.cierra ? ", " + o.cierra.getFullYear() : "");
+    return el("article", "llamado " + simple(o.estado), [
+      plazo(o) || el("div"),
+      el("div", "", [
+        el("p", "estado", dice),
+        el(titulo, "", o.titulo),
+        ...parrafos(o.texto),
+        o.estado === "Abierta" && url && enlace(url, "btn btn-lleno", "Postular")
+      ])
+    ]);
+  }
+
+  const vistas = {
+    async inicio(caja) {
+      llenar(caja, filas(recientes([...await hoja("Publicaciones"), ...await hoja("Eventos")]).slice(0, 6)));
+    },
+    async textos(caja) {
+      llenar(caja, filas(recientes(await hoja("Publicaciones")).filter(o => simple(o.tipo) !== "boletin")));
+    },
+    // Los cuadernos ya están en la página; los boletines del cuadro se suman al final.
+    async boletines(caja) {
+      recientes(await hoja("Publicaciones")).filter(o => simple(o.tipo) === "boletin").forEach(o => {
+        const portada = enlace(destino(o), "tapa", imagen(o.imagen));
+        portada.setAttribute("aria-label", o.titulo);
+        caja.append(el("article", "numero", [
+          portada,
+          el("div", "", [
+            el("p", "clase", "Boletín"),
+            el("h3", "", o.titulo),
+            o.resumen && el("p", "", o.resumen),
+            el("p", "firma", [o.autor, o.dia && MESES[o.dia.getMonth()] + " de " + o.dia.getFullYear()].filter(Boolean).join(", ")),
+            el("div", "acciones", enlace(destino(o), "btn", "Leer el boletín"))
+          ])
+        ]));
+      });
+    },
+    async eventos(caja) { llenar(caja, filas(recientes(await hoja("Eventos")))); },
+    // Lo último de una sección, en su pestaña de Nosotros.
+    async seccion(caja) {
+      llenar(caja, filas(recientes([...await hoja("Publicaciones"), ...await hoja("Eventos")])
+        .filter(o => simple(o.seccion).split(" y ").includes(caja.dataset.seccion)).slice(0, 6)));
+    },
+    async preguntas(caja) {
+      llenar(caja, (await hoja("Preguntas")).map(o =>
+        el("div", "idea", [el("h3", "", o.pregunta), el("div", "", parrafos(o.respuesta))])));
+    },
+    // Una entrada por persona con todo lo que ha publicado.
+    async autores(caja) {
+      const quien = new Map();
+      recientes(await hoja("Publicaciones")).forEach(o =>
+        (o.autor || "").split(/\s*[,;]\s*|\s+y\s+/).filter(Boolean)
+          .forEach(n => quien.set(n, [...(quien.get(n) || []), o])));
+      caja.append(...[...quien].map(([n, l]) => el("div", "", [
+        el("h3", "", n),
+        el("ul", "", l.map(o => el("li", "", enlace(destino(o), "", o.titulo))))
+      ])));
+    },
+    async "convocatorias-inicio"(caja) {
+      llenar(caja, (await convocatorias()).filter(o => o.estado !== "Cerrada").slice(0, 2)
+        .map(o => convocatoria(o, "h2")));
+    },
+    async convocatorias(caja) {
+      const l = await convocatorias();
+      caja.replaceChildren(...(l.length ? l.map(o => convocatoria(o, "h2")) :
+        [vacio("Por ahora no hay convocatorias. Síguenos en Instagram para enterarte de la próxima.")]));
+    },
+    async equipo(caja) {
+      const l = await hoja("Equipo");
+      caja.replaceChildren(...(l.length ? l.map(o => {
+        const t = el("div", "team-card", [
+          el("h3", "", o.nombre),
+          el("p", "", [o.cargo, !/^todo/.test(simple(o.seccion)) && o.seccion && "Sección " + o.seccion].filter(Boolean).join(", ")),
+          o.perfil && el("p", "perfil", o.perfil)
+        ]);
+        t.dataset.seccion = simple(o.seccion);
+        return t;
+      }) : [vacio("Pronto publicaremos al equipo.")]));
+    },
+    async texto(caja) {
+      const id = new URLSearchParams(location.search).get("t");
+      const o = [...await hoja("Publicaciones"), ...await hoja("Eventos")].find(x => x.id === id);
+      if (!o) { caja.replaceChildren(vacio("No encontramos este texto. Quizá cambió de título.")); return; }
+      document.title = o.titulo + " | CECH";
+      const url = direccion(o.enlace);
+      caja.replaceChildren(el("article", "lectura", [
+        el("p", "clase", clase(o)),
+        el("h1", "", o.titulo),
+        el("p", "firma", [o.autor, escrita(o.dia)].filter(Boolean).join(", ")),
+        o.imagen && imagen(o.imagen),
+        ...parrafos(o.texto || o.resumen),
+        el("div", "acciones", [
+          url && enlace(url, "btn btn-lleno", "Abrir el enlace"),
+          o.hoja === "Eventos" ? enlace(RAIZ + "convocatorias/#eventos", "btn", "Ver todos los eventos") :
+            enlace(RAIZ + "publicaciones/", "btn", "Ver todas las publicaciones")
+        ])
+      ]));
+    }
+  };
+  // Los correos que aparecen en un texto se pueden tocar para escribir.
+  function conCorreos(s) {
+    return s.split(/([\w.+-]+@[\w-]+(?:\.[\w-]+)+)/).map((t, i) => {
+      if (i % 2 === 0) return t;
+      const a = el("a", "", t); a.href = "mailto:" + t;
+      return a;
+    });
+  }
+  // Cada línea es un párrafo; una línea con solo el enlace de una imagen se muestra como imagen.
+  function parrafos(t) {
+    return (t || "").split(/\n+/).map(s => s.trim()).filter(Boolean).map(s =>
+      /^https:\/\/\S+$/.test(s) && (/\.(png|jpe?g|webp)$/i.test(s) || /drive\.google\.com\/file/.test(s))
+        ? imagen(s) : el("p", "", conCorreos(s)));
+  }
+
+  // Textos sueltos (portada, nosotros, contacto). Si el cuadro no carga, queda lo que ya dice la página.
+  if (document.querySelector("[data-dato], [data-dato-enlace]")) hoja("Datos").then(d => {
+    document.querySelectorAll("[data-dato]").forEach(e => {
+      const v = d[e.dataset.dato];
+      if (!v) return;
+      e.textContent = v;
+      // "Formación académica: Construir..." -> lo que va antes de los dos puntos sale en negrita.
+      const corte = "partido" in e.dataset ? v.indexOf(": ") : -1;
+      if (corte > 0) e.replaceChildren(el("b", "", v.slice(0, corte)), " " + v.slice(corte + 2));
+      if (/^mailto:/.test(e.getAttribute("href") || "")) e.href = "mailto:" + v;
+    });
+    document.querySelectorAll("[data-dato-enlace]").forEach(e => {
+      const v = direccion(d[e.dataset.datoEnlace]);
+      if (v) e.href = v;
+    });
+  }).catch(() => {});
+
+  // El botón de la portada: con una convocatoria abierta lleva directo al formulario.
+  document.querySelectorAll("[data-postular]").forEach(b => convocatorias().then(l => {
+    const o = l.find(x => x.estado === "Abierta" && direccion(x.enlace));
+    if (!o) return;
+    b.hidden = false;
+    b.textContent = "Postular";
+    b.href = direccion(o.enlace); b.target = "_blank"; b.rel = "noopener";
+  }).catch(() => {}));
+
+  const partes = [...document.querySelectorAll("[data-cuadro]")].map(caja => {
+    const v = caja.dataset.cuadro;
+    return vistas[v](caja).catch(() => {
+      if (v === "boletines" || v === "autores" || caja.closest("[data-vacia]")) return;
+      const aviso = vacio("No se pudo cargar esta parte. Vuelve a intentarlo en unos minutos");
+      if (v === "convocatorias") aviso.append(" o mira las fechas en ", enlace("https://www.instagram.com/cechpucp/", "", "nuestro Instagram"));
+      aviso.append(".");
+      caja.replaceChildren(aviso);
+    });
+  });
+  // Un enlace como convocatorias/#eventos baja a su parte cuando ya cargó todo.
+  Promise.all(partes).then(() => {
+    const destino = /^#[\w-]+$/.test(location.hash) && document.querySelector(location.hash);
+    if (destino && scrollY < 50) destino.scrollIntoView();
+  });
+})();

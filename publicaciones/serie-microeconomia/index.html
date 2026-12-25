@@ -3,158 +3,90 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width,initial-scale=1">
-        <meta name="description" content="Serie de Cuadernos de Microeconomía Matemática, Conductual y de Redes.">
-        <title>Microeconomía, Conducta y Redes — CECH</title>
+        <meta name="description" content="Análisis de la economía china con microeconomía, teoría de redes, herramientas cuantitativas y enfoques conductuales.">
+        <title>Cuadernos de Microeconomía Matemática, Conductual y de Redes | CECH</title>
+        <!-- Lo que se ve al compartir el enlace en WhatsApp, LinkedIn y otras redes -->
+        <meta property="og:type" content="website">
+        <meta property="og:locale" content="es_PE">
+        <meta property="og:site_name" content="Círculos de Estudios Chinos, PUCP">
+        <meta property="og:title" content="Cuadernos de Microeconomía Matemática, Conductual y de Redes | CECH">
+        <meta property="og:description" content="Análisis de la economía china con microeconomía, teoría de redes, herramientas cuantitativas y enfoques conductuales.">
+        <meta property="og:url" content="https://cechpucp.github.io/cechpucp/publicaciones/serie-microeconomia/">
+        <meta property="og:image" content="https://cechpucp.github.io/cechpucp/assets/images/web/compartir.jpg">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="theme-color" content="#912324">
         <link href="../../assets/images/CECH-ICON.png" rel="icon">
-        <link rel="stylesheet" href="../../assets/css/styles.css">
+        <link rel="stylesheet" href="../../assets/css/sitio.css">
     </head>
     <body>
-        <header class="site-header">
-            <div class="container nav">
-                <a class="brand" href="./">
-                    <img src="../../assets/images/Logo-CECH-main.png" alt="Logo CECH">
-                    <div class="brand-name">Círculos de<br>Estudios Chinos
-                        <!---<small>Propuesta de sitio institucional</small>--->
-                    </div>
-                </a>
-                <button class="menu-btn" aria-label="Abrir menú">☰</button>
-                <nav class="navlinks">
-                    <a href="../../" class="">Inicio</a>
-                    <a href="../../nosotros/" class="">Nosotros</a>
-                    <a href="../../publicaciones/" class="active">Publicaciones</a>
-                    <a href="../../convocatorias/" class="">Convocatorias</a>
-                    <a href="../../equipo/" class="">Equipo</a>
-                    <a href="../../creditos/" class="">Créditos</a>
-                    <div class="social-links">
-                    <a href="https://www.instagram.com/cechpucp/" target="_blank" rel="noopener" aria-label="Instagram del CECH">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.5" y2="6.5"/></svg>
-                    </a>
-                    <a href="https://www.linkedin.com/company/círculo-de-estudios-chinos-sección-derecho/" target="_blank" rel="noopener" aria-label="LinkedIn del CECH">
-                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-                    </a>
-                </div>
-                </nav>
-            </div>
+        <a class="saltar" href="#contenido">Ir al contenido</a>
+        <header class="cabecera ancho">
+            <a class="marca" href="../../">
+                <img src="../../assets/images/Logo-CECH-main.png" alt="" width="58" height="52">
+                <span>Círculos de<br>Estudios Chinos</span>
+            </a>
+            <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menú</button>
+            <nav class="navlinks" id="menu">
+                <a href="../../">Inicio</a>
+                <a href="../../nosotros/">Nosotros</a>
+                <a href="../../publicaciones/" class="active" aria-current="page">Publicaciones</a>
+                <a href="../../convocatorias/">Convocatorias</a>
+                <a href="../../equipo/">Equipo</a>
+            </nav>
         </header>
-        <main>
-            <section class="page-hero series-hero">
-                <img class="backdrop" src="../../assets/images/beijing-guomao-cbd.png" alt="Distrito financiero de Beijing Guomao">
-                <div class="container page-hero-content">
-                    <div class="kicker">Serie de cuadernos</div>
-                    <h1>Microeconomía Matemática, Conductual y de Redes.</h1>
-                    <p>Una serie para analizar la economía china mediante modelos microeconómicos, redes, herramientas cuantitativas y mecanismos de transmisión.</p>
-                </div>
-                <div class="page-credit">Beijing Guomao CBD · Yli584 · Wikimedia Commons · 
-                    <a href="https://commons.wikimedia.org/wiki/File:Beijing_Guomao_CBD.jpg" target="_blank" rel="noopener">CC0</a>
-                </div>
-            </section>
-            <section class="series-summary micro">
-                <div class="container summary-grid">
+        <main id="contenido">
+            <section class="titulo">
+                <div class="ancho titulo-grid">
                     <div>
-                        <div class="kicker" style="color:#173f4a">Presentación de la serie</div>
-                        <p class="lede">La serie puede diferenciarse visualmente del resto del archivo mediante azul petróleo, imágenes contemporáneas y recursos gráficos asociados a redes y sistemas.</p>
-                        <p class="body-copy">La descripción es provisional para la propuesta. Su objetivo es mostrar cómo una colección especializada puede presentar su enfoque antes de mostrar los números publicados. En la versión definitiva, esta sección puede incorporar comité editorial, criterios de publicación y convocatoria permanente.</p>
-                        <div class="tags">
-                            <span class="tag">Microeconomía financiera</span>
-                            <span class="tag">Redes multicapa</span>
-                            <span class="tag">Riesgo sistémico</span>
-                            <span class="tag">China contemporánea</span>
-                        </div>
+                        <h1 class="largo">Cuadernos de Microeconomía Matemática, Conductual y de Redes</h1>
+                        <p>Análisis de la economía china con microeconomía, teoría de redes, herramientas cuantitativas y enfoques conductuales.</p>
                     </div>
-                    <aside class="side-note" style="border-left-color:#173f4a">
-                        <h3 style="color:#173f4a">Identidad visual</h3>
-                        <p>Azul petróleo, fotografía urbana y visualizaciones de red. La serie se distingue sin abandonar el sistema tipográfico y editorial del CECH.</p>
-                    </aside>
+                    <figure>
+                        <img src="../../assets/images/web/beijing-guomao.jpg" alt="Edificios del distrito financiero Guomao, en Beijing">
+                        <figcaption class="credito">Guomao, Beijing. <a href="https://commons.wikimedia.org/wiki/File:Beijing_Guomao_CBD.jpg" target="_blank" rel="noopener">Yli584, CC0</a></figcaption>
+                    </figure>
                 </div>
             </section>
-            <section class="series-feature">
-                <div class="container feature-grid">
-                    <div class="feature-cover">
-                        <img src="../../assets/images/cuaderno-01.png" alt="Portada del Cuaderno N.º 01"></div>
-                    <div class="feature-copy">
-                        <div class="kicker" style="color:#173f4a">N.º 01 · Agosto 2026</div>
-                        <h2>Introducción al contagio financiero en China mediante una red sintética multicapa</h2>
-                        <p>El cuaderno construye un modelo sintético y reproducible para estudiar cómo un shock localizado puede transmitirse mediante crédito, activos comunes, garantías implícitas y repricing entre mercados vinculados.</p>
-                        <div class="feature-meta"><b>Autor</b><span>Alex Eusebio Canahualpa Martinez</span><b>Afiliación</b>
-                            <span>Pontificia Universidad Católica del Perú</span><b>Línea</b>
-                            <span>Microeconomía financiera y redes</span><b>Versión</b>
-                            <span>Versión 1</span>
-                        </div>
-                        <div class="actions">
-                            <a class="btn btn-wine" href="../../docs/Cuaderno_01.pdf" target="_blank">Leer PDF →</a>
-                            <a class="btn btn-outline" href="../../docs/Cuaderno_01.pdf" download>Descargar</a>
-                        </div>
-                    </div>
-                </div>
-            </section>
-            <section class="visual-notes">
-                <div class="container">
-                    <div class="section-head">
-                        <div>
-                            <div class="kicker" style="color:#173f4a">Lenguaje visual de la serie</div>
-                            <h2 class="section-title">China contemporánea + redes.</h2>
-                        </div>
-                    </div>
-                    <div class="visual-grid">
-                        <div class="visual-card">
-                            <div class="pic">
-                            <img src="../../assets/images/beijing-guomao-cbd.png" alt="Beijing Guomao CBD"></div>
-                            <div class="text">
-                                <h3>Economía urbana</h3>
-                                <p>Fotografía contemporánea para contextualizar investigación económica y financiera.</p>
-                                <div class="credit-dark">Yli584 · Wikimedia Commons · 
-                                    <a href="https://commons.wikimedia.org/wiki/File:Beijing_Guomao_CBD.jpg" target="_blank">CC0</a>
-                                </div>
+            <section>
+                <div class="ancho">
+                    <div class="cab-seccion"><h2>Números publicados</h2><a class="btn" href="../../publicaciones/">Ver todas las publicaciones</a></div>
+                    <div class="numeros">
+                        <article class="numero">
+                            <a class="tapa" href="../../docs/Cuaderno_01.pdf" target="_blank"><img src="../../assets/images/cuaderno-01.png" alt="Portada del cuaderno Microeconomía, N.º 1"></a>
+                            <div>
+                                <p class="clase">Microeconomía, N.º 1</p>
+                                <h3>Introducción al contagio financiero en China mediante una red sintética multicapa</h3>
+                                <p>El cuaderno construye un modelo sintético y reproducible para estudiar cómo un shock localizado puede transmitirse mediante crédito, activos comunes, garantías implícitas y repricing entre mercados vinculados.</p>
+                                <p class="firma">Alex Eusebio Canahualpa Martinez, agosto de 2026</p>
+                                <div class="acciones"><a class="btn" href="../../docs/Cuaderno_01.pdf" target="_blank">Leer en PDF</a></div>
                             </div>
-                        </div>
-                        <div class="visual-card">
-                            <div class="pic network-panel">
-                            <img src="../../assets/images/red-social-visualizacion.png" alt="Visualización de red de 1000 vértices"></div>
-                            <div class="text">
-                                <h3>Redes y estructura</h3>
-                                <p>Recurso visual para representar interdependencia, clusters y transmisión.</p>
-                                <div class="credit-dark">Martin Grandjean · Wikimedia Commons · 
-                                    <a href="https://commons.wikimedia.org/wiki/File:Social_Network_Visualization.png" target="_blank">CC BY-SA 4.0</a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="visual-card">
-                            <div class="pic">
-                            <img src="../../assets/images/biblioteca-binhai.png" alt="Interior Biblioteca Tianjin Binhai"></div>
-                            <div class="text">
-                                <h3>Investigación contemporánea</h3>
-                                <p>Puede utilizarse en cabeceras de biblioteca, publicaciones o investigación.</p>
-                                <div class="credit-dark">Muzzleflash · Wikimedia Commons · 
-                                    <a href="https://commons.wikimedia.org/wiki/File:Binhai_library_bookshelves.jpg" target="_blank">CC0</a>
-                                </div>
-                            </div>
-                        </div>
+                        </article>
                     </div>
                 </div>
             </section>
         </main>
-        <footer class="site-footer">
-            <div class="container">
-                <div class="footer-top">
-                    <div class="footer-brand">
-                        <img src="../../assets/images/Logo-CECH-main.png" alt="">
-                        <div><b>Círculos de Estudios Chinos</b><br>
-                            <span>Prototipo navegable by A. Canahualpa · 2026</span>
-                        </div>
-                    </div>
-                    <div class="footer-links" style="flex-direction:column;align-items:flex-start;gap:7px">
-                        <span style="text-transform:none;letter-spacing:0;font-weight:400;color:#c8aaa3">Información de contacto o informes a los correos:</span>
-                        <a href="mailto:cech-derecho@pucp.edu.pe">cech-derecho@pucp.edu.pe</a>
-                        <a href="mailto:cech-economia@pucp.edu.pe">cech-economia@pucp.edu.pe</a>
+        <footer class="pie">
+            <div class="ancho">
+                <div class="pie-grid">
+                    <h2>¿Tienes una pregunta? Escríbenos.</h2>
+                    <div class="contacto">
+                        <a href="mailto:cech-derecho@pucp.edu.pe" data-dato="contacto.correo1">cech-derecho@pucp.edu.pe</a>
+                        <a href="mailto:cech-literatura@pucp.edu.pe" data-dato="contacto.correo3">cech-literatura@pucp.edu.pe</a>
+                        <a href="mailto:cech-economia@pucp.edu.pe" data-dato="contacto.correo2">cech-economia@pucp.edu.pe</a>
+                        <a data-dato-enlace="contacto.instagram" href="https://www.instagram.com/cechpucp/" target="_blank" rel="noopener">Instagram</a>
+                        <a data-dato-enlace="contacto.linkedin" href="https://www.linkedin.com/company/círculo-de-estudios-chinos-sección-derecho/" target="_blank" rel="noopener">LinkedIn</a>
                     </div>
                 </div>
-                <div class="footer-credit-note">
-                    <span>Las imágenes del prototipo conservan su atribución y licencia de origen. No eliminar los créditos al publicar el sitio.</span>
-                    <span><a href="../../creditos/">Ver fuentes y licencias →</a>
-                    </span>
+                <div class="pie-fin">
+                    <span>Círculos de Estudios Chinos, Pontificia Universidad Católica del Perú</span>
+                    <span>Primera versión de la página: A. Canahualpa, 2026</span>
+                    <a href="../../creditos/">Créditos de las imágenes</a>
                 </div>
             </div>
         </footer>
         <script src="../../assets/js/main.js"></script>
+        <script src="../../assets/js/cuadro.js"></script>
     </body>
 </html>
