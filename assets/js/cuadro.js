@@ -69,6 +69,8 @@
   }
   function direccion(s) {
     if (!s || /^\s*(javascript|data|http):/i.test(s)) return "";
+    // La página tuvo otra dirección: los enlaces viejos del cuadro se abren en la actual.
+    s = s.replace(/^\s*https:\/\/cechpucp\.github\.io\/(cechpucp|cech-pucp\.pe)\//, RAIZ);
     try {
       const u = new URL(s, RAIZ);
       return u.protocol === "https:" || u.href.startsWith(RAIZ) ? u.href : "";
@@ -235,6 +237,12 @@
       if (!o) { caja.replaceChildren(vacio("No encontramos este texto. Quizá cambió de título.")); return; }
       document.title = o.titulo + " | CECH";
       const url = direccion(o.enlace);
+      // Para llevar el enlace directo de este texto a Instagram, LinkedIn o WhatsApp.
+      const copiar = el("button", "btn", "Copiar enlace");
+      copiar.type = "button";
+      copiar.addEventListener("click", () => navigator.clipboard.writeText(location.href).then(
+        () => { copiar.textContent = "Enlace copiado"; setTimeout(() => { copiar.textContent = "Copiar enlace"; }, 2500); },
+        () => { copiar.textContent = "Cópialo de la barra de arriba"; }));
       caja.replaceChildren(el("article", "lectura", [
         el("p", "clase", clase(o)),
         el("h1", "", o.titulo),
@@ -243,6 +251,7 @@
         ...parrafos(o.texto || o.resumen),
         el("div", "acciones", [
           url && enlace(url, "btn btn-lleno", "Abrir el enlace"),
+          navigator.clipboard && copiar,
           o.hoja === "Eventos" ? enlace(RAIZ + "convocatorias/#eventos", "btn", "Ver todos los eventos") :
             enlace(RAIZ + "publicaciones/", "btn", "Ver todas las publicaciones")
         ])
@@ -257,11 +266,16 @@
       return a;
     });
   }
+  // Una línea "Descarga el modelo: https://..." sale como un enlace que dice "Descarga el modelo".
+  function conEnlace(s) {
+    const m = /^(.+?):?\s+(https:\/\/\S+)$/.exec(s);
+    return m && direccion(m[2]) ? el("p", "", enlace(direccion(m[2]), "", m[1])) : null;
+  }
   // Cada línea es un párrafo; una línea con solo el enlace de una imagen se muestra como imagen.
   function parrafos(t) {
     return (t || "").split(/\n+/).map(s => s.trim()).filter(Boolean).map(s =>
       /^https:\/\/\S+$/.test(s) && (/\.(png|jpe?g|webp)$/i.test(s) || /drive\.google\.com\/file/.test(s))
-        ? imagen(s) : el("p", "", conCorreos(s)));
+        ? imagen(s) : conEnlace(s) || el("p", "", conCorreos(s)));
   }
 
   // Textos sueltos (portada, nosotros, contacto). Si el cuadro no carga, queda lo que ya dice la página.
