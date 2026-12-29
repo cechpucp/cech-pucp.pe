@@ -374,7 +374,7 @@ main>.banner.bajo{min-height:300px}
 .persona .cargo{font-size:18px;line-height:1.3}
 .persona .perfil{font-size:18px;line-height:1.4;margin-top:10px}
 .retrato{aspect-ratio:4/5;background:#ece9e9;overflow:hidden;display:grid;place-items:center;container-type:inline-size}
-.retrato img{width:100%;height:100%;object-fit:cover;transition:scale .6s cubic-bezier(.3,0,.2,1)}
+.retrato img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;transition:scale .6s cubic-bezier(.3,0,.2,1)}
 .retrato span{font-weight:300;font-size:34cqw;letter-spacing:-.02em;color:var(--rojo)}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.persona:hover .retrato img{scale:1.04}}
 .ficha{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(28px,6vw,110px);align-items:start}
