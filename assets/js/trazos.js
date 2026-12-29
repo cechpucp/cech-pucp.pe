@@ -17,7 +17,8 @@ function escribir(caja) {
 }
 // Arma un carácter con el dibujo que está en assets/palabras/ y lo pone en la caja.
 const PALABRAS_EN = new URL("../palabras/", document.currentScript.src).href;
-async function armar(caja, archivo, caracter, guia) {
+// Con "fino" se dibuja solo la línea del medio de cada trazo, como escrito con lapicero.
+async function armar(caja, archivo, caracter, guia, fino) {
   const r = await fetch(PALABRAS_EN + archivo + ".json");
   if (!r.ok) throw new Error(r.status);
   const d = await r.json();
@@ -32,7 +33,8 @@ async function armar(caja, archivo, caracter, guia) {
   d.trazos.forEach((t, i) => {
     const c = nodo("clipPath", { id: archivo + "-" + i });
     c.append(nodo("path", { d: t }));
-    g.append(c, nodo("path", { class: "trazo", "clip-path": "url(#" + archivo + "-" + i + ")", d: d.lineas[i] }));
+    if (fino) g.append(nodo("path", { class: "trazo", d: d.lineas[i] }));
+    else g.append(c, nodo("path", { class: "trazo", "clip-path": "url(#" + archivo + "-" + i + ")", d: d.lineas[i] }));
   });
   svg.append(g);
   caja.append(svg);

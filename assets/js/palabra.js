@@ -26,7 +26,7 @@
   const [archivo, caracter, suena, dice, dato, lee] = PALABRAS[dia % PALABRAS.length];
   const boton = zona.querySelector(".naipe-giro"), frente = zona.querySelector(".frente");
 
-  armar(frente, archivo, caracter, true).then(() => {
+  armar(frente, archivo, caracter, true, true).then(() => {
     zona.querySelector(".reverso b").textContent = suena;
     zona.querySelector(".reverso span").textContent = dice;
     zona.querySelector(".respuesta p").textContent = dato;

@@ -36,9 +36,12 @@ filtros.forEach(b => b.addEventListener('click', () => {
     x.classList.toggle('active', x === b);
     x.setAttribute('aria-pressed', x === b);
   });
-  document.querySelectorAll('.team-card').forEach(t => {
-    t.hidden = b.dataset.filter !== 'todos' && t.dataset.seccion !== b.dataset.filter;
+  const f = b.dataset.filter;
+  document.querySelectorAll('.persona').forEach(t => {
+    t.hidden = f !== 'todos' && !t.dataset.seccion.split(' y ').includes(f);
   });
-  const hay = document.querySelector('.team-card:not([hidden])') || !document.querySelector('.team-card');
+  // Un grupo sin nadie de esa sección no se muestra.
+  document.querySelectorAll('.equipo-grupo').forEach(g => { g.hidden = !g.querySelector('.persona:not([hidden])'); });
+  const hay = document.querySelector('.persona:not([hidden])') || !document.querySelector('.persona');
   document.querySelector('#equipo-vacio').hidden = !!hay;
 }));

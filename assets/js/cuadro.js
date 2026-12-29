@@ -7,7 +7,7 @@
   const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto",
     "setiembre", "octubre", "noviembre", "diciembre"];
   // Dónde empiezan los títulos de cada hoja (arriba están las instrucciones).
-  const rangos = { Publicaciones: "A5:J", Eventos: "A5:H", Convocatorias: "A5:G", Equipo: "A5:E", Preguntas: "A5:C", Datos: "A1:B" };
+  const rangos = { Publicaciones: "A5:J", Eventos: "A5:H", Convocatorias: "A5:G", Equipo: "A5:H", Preguntas: "A5:C", Datos: "A1:B" };
   const memoria = {};
 
   // --- Lectura ---
@@ -204,6 +204,25 @@
     return { ediciones, sueltos };
   }
 
+  // Grupos de Equipo, en orden. El cargo del cuadro decide en cuál va cada persona.
+  const GRUPOS = [["Asesoría", /^asesor/], ["Coordinación", /^co ?-?coordinador|^coordinador/], ["Antiguos", /antigu/],
+    ["Nuevos", /nuev/], ["Colaboradores", /colaborador/], ["Miembros", /./]];
+  const grupoDe = o => (GRUPOS.find(g => g[1].test(simple(o.cargo) || "miembro")) || GRUPOS[5])[0];
+  const quien = o => simple(o.nombre).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const cargo = o => [o.cargo, !/^todo/.test(simple(o.seccion)) && o.seccion && "Sección " + o.seccion].filter(Boolean).join(", ");
+  const tienePerfil = o => o.presentacion || o.temas;
+  // La foto; mientras no haya, las iniciales.
+  function retrato(o) {
+    const caja = el("div", "retrato");
+    const letras = () => el("span", "", o.nombre.split(/\s+/).filter(p => /^\p{Lu}/u.test(p)).slice(0, 2).map(p => p[0]).join(""));
+    if (!direccionImagen(o.foto)) { caja.append(letras()); return caja; }
+    const i = el("img");
+    i.alt = "Foto de " + o.nombre; i.loading = "lazy"; i.src = direccionImagen(o.foto);
+    i.onerror = () => caja.replaceChildren(letras());
+    caja.append(i);
+    return caja;
+  }
+
   const vistas = {
     async inicio(caja) {
       llenar(caja, filas(recientes([...await hoja("Publicaciones"), ...await hoja("Eventos")]).slice(0, 6)));
@@ -286,17 +305,6 @@
       llenar(caja, (await hoja("Preguntas")).map(o =>
         el("div", "idea", [el("h3", "", o.pregunta), el("div", "", parrafos(o.respuesta))])));
     },
-    // Una entrada por persona con todo lo que ha publicado.
-    async autores(caja) {
-      const quien = new Map();
-      recientes(await hoja("Publicaciones")).forEach(o =>
-        (o.autor || "").split(/\s*[,;]\s*|\s+y\s+/).filter(Boolean)
-          .forEach(n => quien.set(n, [...(quien.get(n) || []), o])));
-      caja.append(...[...quien].map(([n, l]) => el("div", "", [
-        el("h3", "", n),
-        el("ul", "", l.map(o => el("li", "", enlace(destino(o), "", o.titulo))))
-      ])));
-    },
     async "convocatorias-inicio"(caja) {
       llenar(caja, (await convocatorias()).filter(o => o.estado !== "Cerrada").slice(0, 2)
         .map(o => convocatoria(o, "h2")));
@@ -306,17 +314,47 @@
       caja.replaceChildren(...(l.length ? l.map(o => convocatoria(o, "h2")) :
         [vacio("Por ahora no hay convocatorias. Síguenos en Instagram para enterarte de la próxima.")]));
     },
+    // Las personas, por grupos. El grupo sale del cargo; un grupo sin nadie no aparece.
     async equipo(caja) {
       const l = await hoja("Equipo");
-      caja.replaceChildren(...(l.length ? l.map(o => {
-        const t = el("div", "team-card", [
-          el("h3", "", o.nombre),
-          el("p", "", [o.cargo, !/^todo/.test(simple(o.seccion)) && o.seccion && "Sección " + o.seccion].filter(Boolean).join(", ")),
-          o.perfil && el("p", "perfil", o.perfil)
-        ]);
-        t.dataset.seccion = simple(o.seccion);
-        return t;
-      }) : [vacio("Pronto publicaremos al equipo.")]));
+      if (!l.length) { caja.replaceChildren(vacio("Pronto publicaremos al equipo.")); return; }
+      const quienes = GRUPOS.map(([nombre]) => [nombre, l.filter(o => grupoDe(o) === nombre)]).filter(g => g[1].length);
+      caja.replaceChildren(...quienes.map(([nombre, gente]) => el("section", "equipo-grupo", [
+        el("h2", "", nombre),
+        el("div", "personas", gente.map(o => {
+          const t = el("article", "persona", [
+            retrato(o),
+            el("h3", "", tienePerfil(o) ? enlace(RAIZ + "equipo/?p=" + quien(o), "", o.nombre) : o.nombre),
+            el("p", "cargo", cargo(o)),
+            o.perfil && el("p", "perfil", o.perfil)
+          ]);
+          t.dataset.seccion = simple(o.seccion);
+          return t;
+        }))
+      ])));
+    },
+    // El perfil de una persona: equipo/?p=nombre-apellido
+    async persona(caja) {
+      const id = new URLSearchParams(location.search).get("p");
+      const o = (await hoja("Equipo")).find(x => quien(x) === id);
+      const volver = enlace(RAIZ + "nosotros/#equipo", "btn", "Ver a todo el equipo");
+      if (!o) { caja.replaceChildren(vacio("No encontramos a esta persona."), volver); return; }
+      document.title = o.nombre + " | CECH";
+      const suyos = recientes(await hoja("Publicaciones").catch(() => []))
+        .filter(x => (x.autor || "").split(/\s*[,;]\s*|\s+y\s+/).some(n => simple(n) === simple(o.nombre)));
+      const temas = (o.temas || "").split(/\s*[,;\n]\s*/).filter(Boolean);
+      caja.replaceChildren(el("article", "ficha", [
+        retrato(o),
+        el("div", "", [
+          el("h1", "", o.nombre),
+          el("p", "cargo", cargo(o)),
+          temas.length && el("ul", "temas-persona", temas.map(t => el("li", "", t))),
+          el("div", "presenta", parrafos(o.presentacion || o.perfil)),
+          suyos.length && el("div", "suyos", [el("h2", "", "Sus textos en el Círculo"),
+            el("ul", "", suyos.map(x => el("li", "", enlace(destino(x), "", x.titulo))))]),
+          el("div", "acciones", volver)
+        ])
+      ]));
     },
     async texto(caja) {
       const id = new URLSearchParams(location.search).get("t");
@@ -402,7 +440,7 @@
   const partes = [...document.querySelectorAll("[data-cuadro]")].map(caja => {
     const v = caja.dataset.cuadro;
     return vistas[v](caja).catch(() => {
-      if (["autores", "lomos", "cintas"].includes(v) || caja.closest("[data-vacia]")) return;
+      if (["lomos", "cintas"].includes(v) || caja.closest("[data-vacia]")) return;
       const aviso = vacio("No se pudo cargar esta parte. Vuelve a intentarlo en unos minutos");
       if (v === "convocatorias") aviso.append(" o mira las fechas en ", enlace("https://www.instagram.com/cechpucp/", "", "nuestro Instagram"));
       aviso.append(".");
