@@ -13,7 +13,7 @@
   --gris:#5f595a;
   --linea:rgb(38 33 34 / .2);
   --margen:clamp(20px,5vw,80px);
-  --aire:clamp(64px,8vw,120px);
+  --aire:clamp(36px,4.2vw,64px);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -57,7 +57,7 @@ main>section{padding-block:var(--aire)}
 .menu-btn{display:none}
 
 /* Portada: el sello del Círculo se abre como una puerta. Las tres piezas son el logo oficial, cortado. */
-main>.portada{padding-block:0 clamp(44px,5vw,72px)}
+main>.portada{padding-block:0 clamp(32px,3.6vw,56px)}
 .puerta{--alto:clamp(200px,min(43vw,60dvh),640px);--media:calc(var(--alto)*.469);--hueco:clamp(8px,1.2vw,18px);display:grid;grid-template-columns:var(--media) minmax(0,1fr) var(--media);gap:var(--hueco);height:var(--alto);overflow:hidden;padding-inline:var(--hueco)}
 .puerta img{height:100%;width:100%}
 .puerta-centro{position:relative;height:var(--alto)}
@@ -90,7 +90,7 @@ main>.franja{background:var(--rojo);color:#fff;padding-block:clamp(40px,5vw,72px
 .llamado h2,.llamado h3{font-size:clamp(28px,3vw,44px);margin-bottom:14px}
 .llamado p+p{margin-top:.6em}
 .llamado .btn{margin-top:22px}
-.lista-llamados .llamado{border-top:1px solid var(--linea);padding-block:44px;margin:0}
+.lista-llamados .llamado{border-top:1px solid var(--linea);padding-block:36px;margin:0}
 .lista-llamados .plazo{color:var(--rojo);font-size:clamp(56px,6.4vw,96px)}
 .lista-llamados .cerrada .plazo{color:var(--gris)}
 .lista-llamados .cerrada{color:var(--gris)}
@@ -185,9 +185,9 @@ main>.estante{background:var(--claro)}
 .indice a{color:var(--rojo);text-decoration-thickness:2px}
 .indice a[hidden]{display:none}
 .subtitulo{font-size:clamp(25px,2.2vw,32px);margin-bottom:26px;padding-top:22px;border-top:1px solid var(--linea)}
-.sub{margin-top:clamp(48px,6vw,88px)}
+.sub{margin-top:clamp(40px,4.4vw,64px)}
 .edicion{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(28px,5vw,88px);align-items:start}
-.edicion+.edicion{margin-top:clamp(48px,6vw,88px)}
+.edicion+.edicion{margin-top:clamp(40px,4.4vw,64px)}
 .edicion .tapa{position:sticky;top:24px}
 .edicion .tapa img{width:100%}
 .edicion h3{font-size:clamp(28px,3vw,44px)}
@@ -343,7 +343,8 @@ main>.banner.bajo{min-height:300px}
 .idea{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px clamp(24px,5vw,80px);padding-block:32px;border-top:1px solid var(--linea)}
 .idea:first-child{border:0;padding-top:0}
 .idea p{font-size:21px}
-.entrada{font-size:clamp(22px,2.1vw,29px);line-height:1.38;max-width:44ch;font-weight:500;margin-bottom:48px}
+.entrada{font-size:clamp(22px,2.1vw,29px);line-height:1.38;max-width:44ch;font-weight:500;margin-bottom:32px}
+.entrada:last-child{margin-bottom:0}
 .metas{display:grid;grid-template-columns:1fr 1fr;gap:40px clamp(28px,5vw,80px)}
 .metas p b{display:block;font-size:25px;font-weight:800;line-height:1.15;margin-bottom:6px}
 
@@ -352,7 +353,8 @@ main>.banner.bajo{min-height:300px}
 .origen img{width:100%;aspect-ratio:4/3;object-fit:cover}
 .origen figcaption{margin-top:8px}
 .origen .entrada{margin:22px 0 0}
-.temas,.de-seccion{margin-top:clamp(56px,6vw,96px)}
+.temas,.de-seccion{margin-top:clamp(40px,4.4vw,64px)}
+section>.temas:first-child{margin-top:0}
 .temas-lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:36px clamp(24px,3vw,48px);margin-top:32px}
 .temas-lista b{font-size:clamp(84px,8vw,124px);line-height:1;font-weight:400;color:var(--rojo);font-family:"Kaiti SC",STKaiti,KaiTi,"Noto Serif SC","Songti SC",serif}
 .temas-lista span{margin-left:12px;color:var(--gris)}
@@ -360,10 +362,10 @@ main>.banner.bajo{min-height:300px}
 .de-seccion h2{margin-bottom:32px}
 
 /* Participa: personas de fuera de la PUCP */
-.aviso-externos{border-top:1px solid var(--linea);margin-top:40px;padding-top:22px;font-weight:700}
+.aviso-externos{max-width:none;border-top:1px solid var(--linea);margin-top:8px;padding-top:22px;font-weight:700}
 .externos-cab{display:flex;gap:24px 48px;justify-content:space-between;align-items:flex-start}
 .externos h2{max-width:23ch}
-.externos .entrada{margin:26px 0 44px;max-width:52ch}
+.externos .entrada{margin:22px 0 34px;max-width:52ch}
 .idiomas{display:flex;flex:none;border:2px solid var(--rojo)}
 .idiomas button{font:inherit;font-weight:700;font-size:18px;border:0;background:none;color:var(--rojo);padding:8px 16px 9px;cursor:pointer}
 .idiomas [aria-pressed=true]{background:var(--rojo);color:#fff}
@@ -377,14 +379,14 @@ main>.banner.bajo{min-height:300px}
 .aporte .trazo{fill:none;stroke:var(--rojo);stroke-width:190;stroke-linecap:round;stroke-linejoin:round;transition:stroke .3s}
 .aporte[aria-pressed=true]{background:var(--rojo);color:#fff}
 .aporte[aria-pressed=true] .trazo{stroke:#fff}
-.camino{list-style:none;counter-reset:paso;padding:0;margin:56px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px clamp(20px,2.6vw,44px)}
+.camino{list-style:none;counter-reset:paso;padding:0;margin:40px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px clamp(20px,2.6vw,44px)}
 .camino li{counter-increment:paso;border-top:2px solid var(--rojo);padding-top:16px}
 .camino li::before{content:counter(paso);font-weight:900;font-size:46px;line-height:1;color:var(--rojo)}
 .camino h3{margin:10px 0 6px}
-.externos-fin{margin-top:48px;display:grid;gap:14px;justify-items:start}
+.externos-fin{margin-top:36px;display:grid;gap:14px;justify-items:start}
 
 /* Equipo */
-.equipo-grupo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:28px clamp(24px,4vw,64px);border-top:1px solid var(--linea);padding-block:clamp(32px,4vw,60px)}
+.equipo-grupo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:28px clamp(24px,4vw,64px);border-top:1px solid var(--linea);padding-block:clamp(28px,3vw,46px)}
 .equipo-grupo[hidden],.persona[hidden]{display:none}
 .equipo-grupo:first-child{border-top:0;padding-top:0}
 .equipo-grupo h2{font-size:clamp(30px,3vw,46px);position:sticky;top:24px;align-self:start}
@@ -433,7 +435,7 @@ main>.banner.bajo{min-height:300px}
 .creditos img{width:100%;aspect-ratio:4/3;object-fit:cover}
 .creditos h3{font-size:21px;margin:12px 0 6px}
 .creditos p{font-size:17px;line-height:1.4}
-.nota-creditos{margin-bottom:48px}
+.nota-creditos{margin-bottom:36px}
 
 /* Pie */
 .pie{background:var(--rojo);color:#fff;padding-block:clamp(32px,3.4vw,52px)}
