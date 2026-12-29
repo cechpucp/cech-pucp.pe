@@ -37,17 +37,47 @@
             </nav>
         </header>
         <main id="contenido">
-            <section class="titulo">
-                <div class="ancho titulo-grid">
-                    <div>
-                        <h1>Nosotros</h1>
-                        <p>Un círculo de estudiantes y egresados de la PUCP dedicado a entender China, con tres secciones: Derecho, Literatura y Economía.</p>
+            <!-- Arriba va el título de Nosotros o el banner de la sección abierta -->
+            <div class="cima">
+                <section class="titulo active" data-panel="cech">
+                    <div class="ancho titulo-grid">
+                        <div>
+                            <h1>Nosotros</h1>
+                            <p>Un círculo de estudiantes y egresados de la PUCP dedicado a entender China, con tres secciones: Derecho, Literatura y Economía.</p>
+                        </div>
+                        <figure>
+                            <img src="../assets/images/web/leon.jpg" alt="León guardián de bronce en la Ciudad Prohibida de Beijing">
+                        </figure>
                     </div>
-                    <figure>
-                        <img src="../assets/images/web/leon.jpg" alt="León guardián de bronce en la Ciudad Prohibida de Beijing">
-                    </figure>
-                </div>
-            </section>
+                </section>
+                <section class="banner" data-panel="derecho" style="--imagen:url(../images/web/banner-derecho.jpg)">
+                    <div class="ancho">
+                        <div>
+                            <h1>Derecho</h1>
+                            <p>¿Qué pasa cuando una ley china llega al Perú?</p>
+                        </div>
+                        <div class="banner-caracter" data-archivo="fa" data-caracter="法"></div>
+                    </div>
+                </section>
+                <section class="banner" data-panel="literatura" style="--imagen:url(../images/web/banner-literatura.jpg)">
+                    <div class="ancho">
+                        <div>
+                            <h1>Literatura</h1>
+                            <p>¿Qué cuenta China cuando se cuenta a sí misma?</p>
+                        </div>
+                        <div class="banner-caracter" data-archivo="wen" data-caracter="文"></div>
+                    </div>
+                </section>
+                <section class="banner" data-panel="economia" style="--imagen:url(../images/web/banner-economia.jpg)">
+                    <div class="ancho">
+                        <div>
+                            <h1>Economía</h1>
+                            <p>¿Qué cambia en el Perú cuando China crece?</p>
+                        </div>
+                        <div class="banner-caracter" data-archivo="jing" data-caracter="经"></div>
+                    </div>
+                </section>
+            </div>
             <section>
                 <div class="ancho">
                     <div class="tab-bar">
@@ -137,6 +167,7 @@
                 </div>
             </div>
         </footer>
+        <script src="../assets/js/trazos.js"></script>
         <script src="../assets/js/main.js"></script>
         <script src="../assets/js/cuadro.js"></script>
     </body>

@@ -95,6 +95,38 @@ main>.franja{background:var(--rojo);color:#fff;padding-block:clamp(40px,5vw,72px
 .lista-llamados .cerrada .plazo{color:var(--gris)}
 .lista-llamados .cerrada{color:var(--gris)}
 
+/* Cuenta de los días que faltan */
+.cuenta{margin-bottom:22px}
+.cuenta p{font-size:clamp(21px,1.8vw,27px);font-weight:500;line-height:1.2}
+.cuenta b{font-weight:900;font-size:1.7em;line-height:1;letter-spacing:-.02em}
+.dias{display:flex;gap:clamp(3px,.45vw,7px);height:30px;margin-top:12px;max-width:520px}
+.dias i{flex:1;max-width:9px;background:currentColor;transform-origin:bottom}
+.cuenta.vista .dias .paso{opacity:.32;transform:scaleY(.4)}
+@media(prefers-reduced-motion:no-preference){
+  .dias i{transition:transform .45s calc(.5s + var(--n)*90ms) cubic-bezier(.3,0,.2,1),opacity .45s calc(.5s + var(--n)*90ms)}
+}
+
+/* La palabra de hoy: una tarjeta que se da vuelta */
+main>.palabra{background:var(--rojo);color:#fff}
+.palabra h2{color:inherit}
+.palabra :focus-visible{outline-color:#fff}
+.palabra-grid{display:grid;grid-template-columns:minmax(220px,400px) minmax(0,1fr);gap:clamp(28px,6vw,110px);align-items:center}
+.palabra p{font-size:clamp(20px,1.7vw,25px);line-height:1.42;margin-top:18px;max-width:34ch}
+.palabra .btn{background:#fff;border-color:#fff;color:var(--rojo)}
+.palabra .btn:hover{background:var(--tinta);border-color:var(--tinta);color:#fff}
+.naipe{perspective:1400px}
+.naipe-giro{display:grid;width:100%;aspect-ratio:1;padding:0;border:0;background:none;font:inherit;color:var(--rojo);cursor:pointer;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.45,0,.15,1)}
+.naipe-giro.vuelta{transform:rotateY(180deg)}
+.cara{grid-area:1/1;background:#fff;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-content:center;overflow:hidden}
+.cara svg{display:block;width:100%;height:100%}
+.frente{place-content:stretch}
+.cara .guia{stroke:var(--rojo);stroke-width:4;stroke-dasharray:18 16;opacity:.28;fill:none}
+.cara .trazo{fill:none;stroke:var(--rojo);stroke-width:190;stroke-linecap:round;stroke-linejoin:round}
+.reverso{transform:rotateY(180deg);text-align:center;gap:6px}
+.reverso b{font-weight:500;font-size:clamp(26px,2.4vw,36px);line-height:1.1;color:var(--tinta)}
+.reverso span{font-weight:900;font-size:clamp(42px,4.4vw,68px);line-height:1;letter-spacing:-.02em}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.naipe-giro:not(.vuelta):hover{transform:rotateY(14deg)}}
+
 /* Tres caracteres que se escriben al tocarlos, sobre la cuadrícula de práctica */
 .verbos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,64px);margin-top:clamp(36px,4vw,60px)}
 .cuadricula{display:block;width:100%;padding:0;border:2px solid var(--rojo);background:none;cursor:pointer;font:inherit}
@@ -119,7 +151,8 @@ main>.franja{background:var(--rojo);color:#fff;padding-block:clamp(40px,5vw,72px
 .fila:hover h3 a{text-decoration:underline;text-decoration-thickness:2px}
 .fila .clase{margin-bottom:6px;color:var(--gris)}
 .fila .resumen{margin-top:12px}
-.fila img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top}
+.fila img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top;transition:clip-path .45s cubic-bezier(.3,0,.2,1)}
+@media(hover:hover){.fila:hover img{clip-path:inset(0 0 0 6%)}.fila h3{transition:transform .45s cubic-bezier(.3,0,.2,1)}.fila:hover h3{transform:translateX(12px)}}
 
 .fila.mismo-dia{border-top-color:transparent;padding-top:6px}
 .fila.mismo-dia .fecha{visibility:hidden}
@@ -129,9 +162,14 @@ main>.franja{background:var(--rojo);color:#fff;padding-block:clamp(40px,5vw,72px
 main>.estante{background:var(--claro)}
 .estante-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:clamp(32px,5vw,88px);align-items:end}
 .lomos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,30px)}
-.lomos a{display:block}
-.lomos img{width:100%;transition:transform .25s ease-out}
-.lomos a:hover img{transform:translateY(-10px)}
+.libro{display:block;position:relative;perspective:1500px;text-decoration:none;color:var(--tinta)}
+.tapa-libro{display:block;position:relative;transform-origin:left;transition:transform .7s cubic-bezier(.3,.1,.2,1),box-shadow .7s}
+.tapa-libro img{width:100%}
+.hoja{position:absolute;inset:3px 0 3px 3px;background:#fff;box-shadow:inset 0 0 0 1px var(--linea),inset 26px 0 26px -22px rgb(38 33 34 / .45);display:flex;flex-direction:column;justify-content:space-between;padding:clamp(16px,1.5vw,26px) clamp(12px,1.2vw,22px) clamp(16px,1.5vw,24px) 27%}
+.hoja q{quotes:none;font-weight:800;font-size:clamp(17px,1.5vw,25px);line-height:1.16;text-wrap:balance}
+.hoja b{font-weight:800;font-size:17px;color:var(--rojo);text-decoration:underline;text-underline-offset:.2em}
+.libro.abierto .tapa-libro,.libro:focus-visible .tapa-libro{transform:rotateY(-76deg)}
+@media(hover:hover){.libro:hover .tapa-libro{transform:rotateY(-76deg)}}
 .estante h2+p{margin-top:18px}
 
 .numeros{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,480px),1fr));gap:clamp(32px,4vw,64px)}
@@ -151,12 +189,35 @@ main>.estante{background:var(--claro)}
 .par .btn{margin-top:20px}
 
 /* Portada de las páginas interiores */
-main>.titulo{padding-block:clamp(28px,4vw,56px) 0}
+main>.titulo,.cima>.titulo{padding-block:clamp(28px,4vw,56px) 0}
 .titulo-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:end}
 .titulo-grid p{margin-top:20px;font-size:21px;line-height:1.45}
 .titulo figure{margin:0}
 .titulo figure img{width:100%;height:clamp(220px,27vw,400px);object-fit:cover}
 .titulo figcaption{margin-top:8px}
+/* Banner de cada sección: ocupa el mismo lugar que el título, así las pestañas no saltan */
+.cima{display:grid;min-height:clamp(420px,37vw,600px);overflow:hidden}
+.cima>*{grid-area:1/1;visibility:hidden;opacity:0;min-width:0}
+.cima>.active{visibility:visible;opacity:1}
+.cima>.titulo{align-self:end}
+.banner{position:relative;overflow:hidden;background:var(--rojo);color:#fff;display:grid}
+.banner::before{content:"";position:absolute;inset:-8% 0 -8%;background:var(--imagen) center/cover;mix-blend-mode:multiply;opacity:.8;transform:translateY(var(--baja,0)) scale(1.04)}
+.banner::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(95 18 20 / .78),rgb(95 18 20 / .15) 75%)}
+.banner>.ancho{position:relative;z-index:1;width:100%;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:end}
+.banner>.ancho>:first-child{padding-block:clamp(36px,5vw,72px)}
+.banner h1{color:#fff;font-size:clamp(56px,9vw,140px)}
+.banner p{margin-top:18px;font-size:clamp(25px,2.7vw,40px);line-height:1.14;font-weight:500;max-width:19ch;text-wrap:balance}
+.banner-caracter{align-self:center;justify-self:end;width:min(100%,clamp(300px,40vw,640px));margin-block:-9%}
+.banner-caracter svg{display:block;width:100%;height:auto}
+.banner-caracter .trazo{fill:none;stroke:#fff;stroke-width:190;stroke-linecap:round;stroke-linejoin:round}
+@media(prefers-reduced-motion:no-preference){
+  .cima>.active{transition:opacity .5s}
+  .banner.active::before{animation:acerca 1.6s cubic-bezier(.2,0,.1,1)}
+  .banner.active h1,.banner.active p{animation:entra .8s cubic-bezier(.2,0,.1,1) backwards}
+  .banner.active p{animation-delay:.18s}
+}
+@keyframes acerca{from{scale:1.14}}
+@keyframes entra{from{translate:-36px 0;opacity:0}}
 .titulo .largo{font-size:clamp(38px,4.7vw,68px)}
 
 /* Nosotros */
@@ -228,6 +289,17 @@ main>.titulo{padding-block:clamp(28px,4vw,56px) 0}
   body{font-size:18px}
   .marca{font-size:19px}.marca img{height:46px}
   .verbos{grid-template-columns:minmax(0,1fr);gap:36px}
+  .palabra-grid{grid-template-columns:minmax(0,1fr)}
+  .naipe{width:min(100%,300px)}
+  .banner>.ancho{grid-template-columns:minmax(0,1fr);align-items:end}
+  .banner>.ancho>:first-child{grid-area:1/1;z-index:1}
+  .banner-caracter{grid-area:1/1;align-self:start;width:82vw;margin:-6vw -16vw 0 0;opacity:.94}
+  .banner::after{background:linear-gradient(0deg,rgb(95 18 20 / .9) 20%,rgb(95 18 20 / .1) 75%)}
+  /* Las portadas se pasan con el dedo; la del centro se abre sola */
+  .lomos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:18px;margin-inline:calc(var(--margen)*-1);padding:4px 17vw 10px;scrollbar-width:none}
+  .lomos::-webkit-scrollbar{display:none}
+  .libro{flex:0 0 64vw;scroll-snap-align:center}
+  .hoja q{font-size:20px}
   .verbo{display:grid;grid-template-columns:116px minmax(0,1fr);gap:0 18px}
   .verbo .cuadricula{grid-row:1/3;align-self:start}
   .verbos h3{margin-top:0}
@@ -238,7 +310,9 @@ main>.titulo{padding-block:clamp(28px,4vw,56px) 0}
   .fila img{grid-column:2}
   .numero{grid-template-columns:104px minmax(0,1fr);gap:18px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.lomos img{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tapa-libro,.naipe-giro,.fila img,.fila h3{transition:none!important}}
+/* De una página a otra se pasa con un fundido corto */
+@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
 .titulo img[src$="leon.jpg"]{object-position:50% 12%}
 .filter-bar+div>.team-card:first-child{border-top:0;padding-top:0}
 .titulo img[src$="tlc-2025.jpg"]{height:auto;aspect-ratio:16/9}

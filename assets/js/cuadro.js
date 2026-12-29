@@ -149,6 +149,27 @@
     caja.setAttribute("aria-label", "Del " + escrita(o.abre) + " al " + escrita(o.cierra));
     return caja;
   }
+  // Una rayita por cada día de la convocatoria: las que ya pasaron se apagan una por una.
+  function cuenta(o) {
+    const lima = new Date(Date.now() - 5 * 3600e3);
+    const hoy = Date.UTC(lima.getUTCFullYear(), lima.getUTCMonth(), lima.getUTCDate());
+    const n = d => Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
+    const total = Math.round((n(o.cierra) - n(o.abre)) / 864e5) + 1, faltan = Math.round((n(o.cierra) - hoy) / 864e5);
+    const dias = el("span", "dias");
+    dias.setAttribute("aria-hidden", "true");
+    for (let i = 0; i < Math.min(total, 62); i++) {
+      const r = el("i", i < total - faltan - 1 ? "paso" : "");
+      r.style.setProperty("--n", i);
+      dias.append(r);
+    }
+    const texto = faltan < 1 ? [el("b", "", "Hoy"), " es el último día para postular"] :
+      [faltan === 1 ? "Queda " : "Quedan ", el("b", "", String(faltan)), faltan === 1 ? " día para postular" : " días para postular"];
+    const caja = el("div", "cuenta", [el("p", "", texto), dias]);
+    if ("IntersectionObserver" in window) new IntersectionObserver((l, ob) => {
+      if (l.some(x => x.isIntersecting)) { ob.disconnect(); caja.classList.add("vista"); }
+    }, { threshold: .8 }).observe(caja); else caja.classList.add("vista");
+    return caja;
+  }
   function convocatoria(o, titulo) {
     const url = direccion(o.enlace);
     const corta = d => d.getDate() + " de " + MESES[d.getMonth()];
@@ -159,6 +180,7 @@
       el("div", "", [
         el("p", "estado", dice),
         el(titulo, "", o.titulo),
+        o.estado === "Abierta" && o.abre && o.cierra && cuenta(o),
         ...parrafos(o.texto),
         o.estado === "Abierta" && url && enlace(url, "btn btn-lleno", "Postular")
       ])
@@ -303,6 +325,14 @@
     b.textContent = "Postular";
     b.href = direccion(o.enlace); b.target = "_blank"; b.rel = "noopener";
   }).catch(() => {}));
+
+  // Para "La palabra de hoy": el enlace de un texto o evento, buscado por el comienzo de su título.
+  window.CECH = {
+    async buscar(t) {
+      const o = [...await hoja("Publicaciones"), ...await hoja("Eventos")].find(x => simple(x.titulo).startsWith(simple(t)));
+      return o ? destino(o) : "";
+    }
+  };
 
   const partes = [...document.querySelectorAll("[data-cuadro]")].map(caja => {
     const v = caja.dataset.cuadro;

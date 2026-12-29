@@ -18,7 +18,10 @@ function verPestana(nombre) {
     b.classList.toggle('active', b.dataset.tab === nombre);
     b.setAttribute('aria-pressed', b.dataset.tab === nombre);
   });
-  document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.dataset.panel === nombre));
+  document.querySelectorAll('.tab-panel, .cima > [data-panel]').forEach(p => {
+    const si = p.dataset.panel === nombre;
+    if (p.classList.contains('active') !== si) p.classList.toggle('active', si);
+  });
 }
 pestanas.forEach(b => b.addEventListener('click', () => verPestana(b.dataset.tab)));
 if (pestanas.length) {

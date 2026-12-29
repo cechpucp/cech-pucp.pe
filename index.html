@@ -68,7 +68,7 @@
             <section>
                 <div class="ancho">
                     <h2>Lo que se hace en el Círculo</h2>
-                    <p style="margin-top:14px">Toca un carácter para ver cómo se escribe.</p>
+                    <p style="margin-top:14px">Toca un carácter para volver a escribirlo.</p>
                     <div class="verbos">
                         <div class="verbo">
                             <button class="cuadricula" aria-label="Ver cómo se escribe 学, xué">
@@ -115,13 +115,22 @@
                 <div class="ancho estante-grid">
                     <div>
                         <h2>Cuadernos para leer completos</h2>
-                        <p>De los oráculos de la dinastía Shang a la crisis inmobiliaria de hoy. Toca una portada para abrirla.</p>
+                        <p>De los oráculos de la dinastía Shang a la crisis inmobiliaria de hoy. Abre una portada y mira qué hay dentro.</p>
                         <div class="acciones"><a class="btn" href="./publicaciones/">Ver todas las publicaciones</a></div>
                     </div>
                     <div class="lomos">
-                        <a href="./docs/Cuaderno_01_China_Antigua_y_Medieval.pdf" target="_blank"><img src="./assets/images/cuaderno-antigua-medieval-01.png" alt="China Antigua y Medieval, N.º 1: De soberanos históricos a memorias del pasado: los Tres Soberanos y Cinco Emperadores en la investigación actual"></a>
-                        <a href="./docs/Cuaderno_02_China_Antigua_y_Medieval.pdf" target="_blank"><img src="./assets/images/cuaderno-antigua-medieval-02.png" alt="China Antigua y Medieval, N.º 2: Adivinación y economía política en el Shang tardío"></a>
-                        <a href="./docs/Cuaderno_01.pdf" target="_blank"><img src="./assets/images/cuaderno-01.png" alt="Microeconomía, N.º 1: Introducción al contagio financiero en China mediante una red sintética multicapa"></a>
+                        <a class="libro" href="./docs/Cuaderno_01_China_Antigua_y_Medieval.pdf" target="_blank">
+                            <span class="hoja"><q>¿Existieron de verdad los primeros soberanos de China, o se los inventó la memoria?</q><b>Leer en PDF</b></span>
+                            <span class="tapa-libro"><img src="./assets/images/cuaderno-antigua-medieval-01.png" alt="China Antigua y Medieval, N.º 1: De soberanos históricos a memorias del pasado: los Tres Soberanos y Cinco Emperadores en la investigación actual"></span>
+                        </a>
+                        <a class="libro" href="./docs/Cuaderno_02_China_Antigua_y_Medieval.pdf" target="_blank">
+                            <span class="hoja"><q>Hace más de tres mil años, antes de sembrar o ir a la guerra, se les preguntaba a los huesos.</q><b>Leer en PDF</b></span>
+                            <span class="tapa-libro"><img src="./assets/images/cuaderno-antigua-medieval-02.png" alt="China Antigua y Medieval, N.º 2: Adivinación y economía política en el Shang tardío"></span>
+                        </a>
+                        <a class="libro" href="./docs/Cuaderno_01.pdf" target="_blank">
+                            <span class="hoja"><q>¿Cómo llega el problema de unos pocos a bancos que no tenían nada que ver?</q><b>Leer en PDF</b></span>
+                            <span class="tapa-libro"><img src="./assets/images/cuaderno-01.png" alt="Microeconomía, N.º 1: Introducción al contagio financiero en China mediante una red sintética multicapa"></span>
+                        </a>
                     </div>
                 </div>
             </section>
@@ -134,7 +143,27 @@
                 </div>
             </section>
 
-            <section style="padding-top:0">
+            <!-- La palabra de hoy: cambia sola cada día. La lista está en assets/js/palabra.js -->
+            <section class="palabra" hidden>
+                <div class="ancho palabra-grid">
+                    <div class="naipe">
+                        <button class="naipe-giro" aria-expanded="false" aria-label="Dar vuelta a la palabra de hoy">
+                            <span class="cara frente"></span>
+                            <span class="cara reverso" aria-hidden="true"><b lang="zh-Latn"></b><span></span></span>
+                        </button>
+                    </div>
+                    <div>
+                        <h2>La palabra de hoy</h2>
+                        <p class="pista">¿Qué crees que significa? Toca el carácter para darle la vuelta.</p>
+                        <div class="respuesta" hidden aria-live="polite">
+                            <p></p>
+                            <div class="acciones"><a class="btn btn-lleno"></a></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section>
                 <div class="ancho">
                     <div class="cab-seccion"><h2>Tres secciones, un solo Círculo</h2></div>
                     <div class="par">
@@ -183,5 +212,6 @@
         <script src="./assets/js/main.js"></script>
         <script src="./assets/js/cuadro.js"></script>
         <script src="./assets/js/trazos.js"></script>
+        <script src="./assets/js/palabra.js"></script>
     </body>
 </html>

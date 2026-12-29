@@ -1,19 +1,78 @@
-/* Los tres caracteres de la portada: al tocarlos se escriben trazo por trazo, en el orden correcto. */
-document.querySelectorAll(".cuadricula").forEach(boton => {
-  const trazos = [...boton.querySelectorAll(".trazo")];
-  boton.addEventListener("click", () => {
-    let espera = 0;
-    trazos.forEach(t => {
-      const largo = t.getTotalLength() + 200;
-      const dura = 180 + largo * 0.45;
-      t.getAnimations().forEach(a => a.cancel());
-      t.style.strokeDasharray = largo;
-      t.animate(
-        [{ strokeDashoffset: largo, visibility: "visible" }, { strokeDashoffset: 0, visibility: "visible" }],
-        { duration: dura, delay: espera, easing: "ease-in-out", fill: "none" });
-      // Antes de su turno, el trazo no se ve.
-      t.animate([{ visibility: "hidden" }, { visibility: "hidden" }], { duration: espera });
-      espera += dura + 90;
-    });
+/* Los caracteres se escriben trazo por trazo, en el orden correcto: solos al llegar a ellos y cada vez que se tocan. */
+const quieto = matchMedia("(prefers-reduced-motion:reduce)").matches;
+function escribir(caja) {
+  let espera = 0;
+  caja.querySelectorAll(".trazo").forEach(t => {
+    const largo = t.getTotalLength() + 200;
+    const dura = 180 + largo * 0.45;
+    t.getAnimations().forEach(a => a.cancel());
+    t.style.strokeDasharray = largo;
+    t.animate(
+      [{ strokeDashoffset: largo, visibility: "visible" }, { strokeDashoffset: 0, visibility: "visible" }],
+      { duration: dura, delay: espera, easing: "ease-in-out", fill: "none" });
+    // Antes de su turno, el trazo no se ve.
+    t.animate([{ visibility: "hidden" }, { visibility: "hidden" }], { duration: espera });
+    espera += dura + 90;
   });
+}
+// Arma un carácter con el dibujo que está en assets/palabras/ y lo pone en la caja.
+const PALABRAS_EN = new URL("../palabras/", document.currentScript.src).href;
+async function armar(caja, archivo, caracter, guia) {
+  const r = await fetch(PALABRAS_EN + archivo + ".json");
+  if (!r.ok) throw new Error(r.status);
+  const d = await r.json();
+  const nodo = (t, a) => {
+    const e = document.createElementNS("http://www.w3.org/2000/svg", t);
+    for (const k in a) e.setAttribute(k, a[k]);
+    return e;
+  };
+  const svg = nodo("svg", { viewBox: "0 0 1024 1024", role: "img", "aria-label": caracter });
+  if (guia) svg.append(nodo("path", { class: "guia", d: "M0 0L1024 1024M1024 0L0 1024M512 0V1024M0 512H1024" }));
+  const g = nodo("g", { transform: "translate(0 900) scale(1 -1)" });
+  d.trazos.forEach((t, i) => {
+    const c = nodo("clipPath", { id: archivo + "-" + i });
+    c.append(nodo("path", { d: t }));
+    g.append(c, nodo("path", { class: "trazo", "clip-path": "url(#" + archivo + "-" + i + ")", d: d.lineas[i] }));
+  });
+  svg.append(g);
+  caja.append(svg);
+}
+// Hace algo una sola vez, cuando el elemento ya se ve bien en la pantalla.
+function alVer(e, hacer, cuanto) {
+  if (quieto) return;
+  new IntersectionObserver((l, o) => {
+    if (l.some(x => x.isIntersecting)) { o.disconnect(); hacer(e); }
+  }, { threshold: cuanto || 0.6 }).observe(e);
+}
+document.querySelectorAll(".cuadricula").forEach(b => {
+  b.addEventListener("click", () => escribir(b));
+  alVer(b, escribir);
 });
+// En el celular no hay cursor: cada portada se abre cuando queda al centro.
+if (matchMedia("(hover:none)").matches) {
+  const libros = new IntersectionObserver(l => l.forEach(x => x.target.classList.toggle("abierto", x.isIntersecting)),
+    { rootMargin: "-20% -32% -20% -32%", threshold: 0.35 });
+  document.querySelectorAll(".libro").forEach(x => libros.observe(x));
+}
+
+// Banner de cada sección: el carácter se escribe al abrirla y la imagen se mueve despacio al bajar.
+const banners = [...document.querySelectorAll(".banner")];
+banners.forEach(b => {
+  const c = b.querySelector(".banner-caracter");
+  armar(c, c.dataset.archivo, c.dataset.caracter).then(() => {
+    if (b.classList.contains("active") && !quieto) escribir(c);
+  }).catch(() => {});
+  new MutationObserver(() => {
+    if (b.classList.contains("active") && !quieto) escribir(c);
+  }).observe(b, { attributes: true, attributeFilter: ["class"] });
+});
+if (banners.length && !quieto) {
+  let pedido = 0;
+  addEventListener("scroll", () => {
+    pedido = pedido || requestAnimationFrame(() => {
+      pedido = 0;
+      const b = document.querySelector(".banner.active");
+      if (b && scrollY < innerHeight * 1.2) b.style.setProperty("--baja", Math.round(scrollY * 0.22) + "px");
+    });
+  }, { passive: true });
+}
