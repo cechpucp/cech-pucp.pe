@@ -187,31 +187,68 @@
     ]);
   }
 
+  const porVenir = o => {
+    const lima = new Date(Date.now() - 5 * 3600e3);
+    return o.dia && o.dia >= new Date(lima.getUTCFullYear(), lima.getUTCMonth(), lima.getUTCDate());
+  };
+  // Junta cada boletín con sus artículos: los que tienen el enlace del mismo PDF.
+  function porEdicion(l) {
+    const pdf = o => direccion(o.enlace).split("#")[0];
+    const ediciones = recientes(l).filter(o => simple(o.tipo) === "boletin").map(o => ({ o, trae: [] }));
+    const sueltos = [];
+    l.filter(o => simple(o.tipo) !== "boletin").forEach(o => {
+      const e = pdf(o) && ediciones.find(x => pdf(x.o) === pdf(o));
+      (e ? e.trae : sueltos).push(o);
+    });
+    return { ediciones, sueltos };
+  }
+
   const vistas = {
     async inicio(caja) {
       llenar(caja, filas(recientes([...await hoja("Publicaciones"), ...await hoja("Eventos")]).slice(0, 6)));
     },
     async textos(caja) {
-      llenar(caja, filas(recientes(await hoja("Publicaciones")).filter(o => simple(o.tipo) !== "boletin")));
+      const { sueltos } = porEdicion(await hoja("Publicaciones"));
+      llenar(caja, filas(recientes(sueltos.filter(o => simple(o.tipo) !== "noticia"))));
     },
-    // Los cuadernos ya están en la página; los boletines del cuadro se suman al final.
+    async noticias(caja) {
+      // Es el mismo post de Instagram: su portada, su título, su descripción y quién lo hizo. Al tocarlo se abre el post.
+      llenar(caja, recientes(await hoja("Publicaciones")).filter(o => simple(o.tipo) === "noticia").map(o =>
+        el("article", "post", [
+          imagen(o.imagen),
+          el("h3", "", enlace(destino(o), "", o.titulo)),
+          o.resumen && el("p", "resumen", o.resumen),
+          el("p", "clase", [o.autor, escrita(o.dia)].filter(Boolean).join(", "))
+        ])));
+      document.querySelectorAll('.indice [href="#noticias"]').forEach(a => { a.hidden = !caja.children.length; });
+    },
+    // Cada edición con su portada y la lista de lo que trae.
     async boletines(caja) {
-      recientes(await hoja("Publicaciones")).filter(o => simple(o.tipo) === "boletin").forEach(o => {
+      const { ediciones } = porEdicion(await hoja("Publicaciones"));
+      llenar(caja, ediciones.map(({ o, trae }) => {
         const portada = enlace(destino(o), "tapa", imagen(o.imagen));
         portada.setAttribute("aria-label", o.titulo);
-        caja.append(el("article", "numero", [
+        return el("article", "edicion", [
           portada,
           el("div", "", [
-            el("p", "clase", "Boletín"),
             el("h3", "", o.titulo),
+            el("p", "clase", o.dia && MESES[o.dia.getMonth()] + " de " + o.dia.getFullYear()),
             o.resumen && el("p", "", o.resumen),
-            el("p", "firma", [o.autor, o.dia && MESES[o.dia.getMonth()] + " de " + o.dia.getFullYear()].filter(Boolean).join(", ")),
+            trae.length && el("ul", "", trae.map(x => el("li", "", [
+              enlace(destino(x), "", x.titulo),
+              x.autor && el("span", "", x.autor)
+            ]))),
             el("div", "acciones", enlace(destino(o), "btn", "Leer el boletín"))
           ])
-        ]));
-      });
+        ]);
+      }));
     },
-    async eventos(caja) { llenar(caja, filas(recientes(await hoja("Eventos")))); },
+    async proximos(caja) {
+      llenar(caja, filas(recientes(await hoja("Eventos")).filter(porVenir).reverse()));
+    },
+    async eventos(caja) {
+      llenar(caja, filas(recientes(await hoja("Eventos")).filter(o => !porVenir(o))));
+    },
     // Lo último de una sección, en su pestaña de Nosotros.
     async seccion(caja) {
       llenar(caja, filas(recientes([...await hoja("Publicaciones"), ...await hoja("Eventos")])
@@ -274,7 +311,7 @@
         el("div", "acciones", [
           url && enlace(url, "btn btn-lleno", "Abrir el enlace"),
           navigator.clipboard && copiar,
-          o.hoja === "Eventos" ? enlace(RAIZ + "convocatorias/#eventos", "btn", "Ver todos los eventos") :
+          o.hoja === "Eventos" ? enlace(RAIZ + "eventos/", "btn", "Ver todos los eventos") :
             enlace(RAIZ + "publicaciones/", "btn", "Ver todas las publicaciones")
         ])
       ]));
@@ -337,14 +374,14 @@
   const partes = [...document.querySelectorAll("[data-cuadro]")].map(caja => {
     const v = caja.dataset.cuadro;
     return vistas[v](caja).catch(() => {
-      if (v === "boletines" || v === "autores" || caja.closest("[data-vacia]")) return;
+      if (v === "autores" || caja.closest("[data-vacia]")) return;
       const aviso = vacio("No se pudo cargar esta parte. Vuelve a intentarlo en unos minutos");
       if (v === "convocatorias") aviso.append(" o mira las fechas en ", enlace("https://www.instagram.com/cechpucp/", "", "nuestro Instagram"));
       aviso.append(".");
       caja.replaceChildren(aviso);
     });
   });
-  // Un enlace como convocatorias/#eventos baja a su parte cuando ya cargó todo.
+  // Un enlace como publicaciones/#boletin baja a su parte cuando ya cargó todo.
   Promise.all(partes).then(() => {
     const destino = /^#[\w-]+$/.test(location.hash) && document.querySelector(location.hash);
     if (destino && scrollY < 50) destino.scrollIntoView();

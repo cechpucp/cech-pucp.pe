@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <meta name="description" content="Conversatorios, seminarios y proyecciones del CECH: los próximos y los que ya hicimos.">
+        <title>Eventos | CECH</title>
+        <!-- Lo que se ve al compartir el enlace en WhatsApp, LinkedIn y otras redes -->
+        <meta property="og:type" content="website">
+        <meta property="og:locale" content="es_PE">
+        <meta property="og:site_name" content="Círculos de Estudios Chinos, PUCP">
+        <meta property="og:title" content="Eventos | CECH">
+        <meta property="og:description" content="Conversatorios, seminarios y proyecciones del CECH: los próximos y los que ya hicimos.">
+        <meta property="og:url" content="https://cechpucp.github.io/cech-pucp.pe/eventos/">
+        <meta property="og:image" content="https://cechpucp.github.io/cech-pucp.pe/assets/images/web/compartir.jpg">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="theme-color" content="#912324">
+        <link href="../assets/images/CECH-ICON.png" rel="icon">
+        <link rel="stylesheet" href="../assets/css/sitio.css">
+    </head>
+    <body>
+        <a class="saltar" href="#contenido">Ir al contenido</a>
+        <header class="cabecera ancho">
+            <a class="marca" href="../">
+                <img src="../assets/images/Logo-CECH-main.png" alt="" width="58" height="52">
+                <span>Círculos de<br>Estudios Chinos</span>
+            </a>
+            <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menú</button>
+            <nav class="navlinks" id="menu">
+                <a href="../">Inicio</a>
+                <a href="../nosotros/">Nosotros</a>
+                <a href="../publicaciones/">Publicaciones</a>
+                <a href="../eventos/" class="active" aria-current="page">Eventos</a>
+                <a href="../convocatorias/">Participa</a>
+            </nav>
+        </header>
+        <main id="contenido">
+            <section class="titulo">
+                <div class="ancho titulo-grid">
+                    <div>
+                        <h1>Eventos</h1>
+                        <p>Conversatorios, seminarios y proyecciones de películas sobre China y su relación con el Perú.</p>
+                    </div>
+                    <figure>
+                        <img src="../assets/images/web/eventos/controversias-2019.jpg" alt="Personas del Círculo e invitados junto al afiche de un seminario">
+                    </figure>
+                </div>
+            </section>
+            <!-- Un evento pasa solo de "Próximos" a "Lo que ya hicimos" al día siguiente de su fecha -->
+            <section id="proximos" data-vacia hidden style="padding-bottom:0">
+                <div class="ancho">
+                    <div class="cab-seccion"><h2>Próximos</h2></div>
+                    <div data-cuadro="proximos"></div>
+                </div>
+            </section>
+            <section id="pasados">
+                <div class="ancho">
+                    <div class="cab-seccion"><h2>Lo que ya hicimos</h2></div>
+                    <div data-cuadro="eventos"><p class="vacio">Cargando…</p></div>
+                </div>
+            </section>
+        </main>
+        <footer class="pie">
+            <div class="ancho">
+                <div class="pie-grid">
+                    <h2>¿Tienes una pregunta? Escríbenos.</h2>
+                    <div class="contacto">
+                        <a href="mailto:cech-derecho@pucp.edu.pe" data-dato="contacto.correo1">cech-derecho@pucp.edu.pe</a>
+                        <a href="mailto:cech-literatura@pucp.edu.pe" data-dato="contacto.correo3">cech-literatura@pucp.edu.pe</a>
+                        <a href="mailto:cech-economia@pucp.edu.pe" data-dato="contacto.correo2">cech-economia@pucp.edu.pe</a>
+                        <a data-dato-enlace="contacto.instagram" href="https://www.instagram.com/cechpucp/" target="_blank" rel="noopener">Instagram</a>
+                        <a data-dato-enlace="contacto.linkedin" href="https://www.linkedin.com/company/círculo-de-estudios-chinos-sección-derecho/" target="_blank" rel="noopener">LinkedIn</a>
+                    </div>
+                </div>
+                <div class="pie-fin">
+                    <span>Círculos de Estudios Chinos, Pontificia Universidad Católica del Perú</span>
+                    <span>Primera versión de la página: A. Canahualpa, 2026</span>
+                    <a href="../creditos/">Créditos de las imágenes</a>
+                </div>
+            </div>
+        </footer>
+        <script src="../assets/js/main.js"></script>
+        <script src="../assets/js/cuadro.js"></script>
+    </body>
+</html>

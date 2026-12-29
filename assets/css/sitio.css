@@ -181,10 +181,40 @@ main>.estante{background:var(--claro)}
 .numero .acciones{margin-top:18px}
 .numero .btn{padding:8px 16px 9px;font-size:17px}
 
+/* Publicaciones por tipo */
+.indice{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:26px;font-weight:800;font-size:22px}
+.indice a{color:var(--rojo);text-decoration-thickness:2px}
+.indice a[hidden]{display:none}
+.subtitulo{font-size:clamp(25px,2.2vw,32px);margin-bottom:26px;padding-top:22px;border-top:1px solid var(--linea)}
+.sub{margin-top:clamp(48px,6vw,88px)}
+.edicion{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(28px,5vw,88px);align-items:start}
+.edicion+.edicion{margin-top:clamp(48px,6vw,88px)}
+.edicion .tapa{position:sticky;top:24px}
+.edicion .tapa img{width:100%}
+.edicion h3{font-size:clamp(28px,3vw,44px)}
+.edicion .clase{color:var(--gris);margin:8px 0 14px}
+.edicion ul{list-style:none;margin:26px 0 0;padding:0}
+.edicion li{border-top:1px solid #d3d0d0;padding-block:14px}
+.edicion li a{font-weight:800;font-size:clamp(20px,1.6vw,24px);line-height:1.2;text-decoration:none}
+.edicion li a:hover{text-decoration:underline}
+.edicion li span{display:block;font-size:17px;color:var(--gris);margin-top:4px}
+.edicion .acciones{margin-top:26px}
+.posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:clamp(32px,4vw,56px) clamp(22px,2.6vw,40px)}
+.post{position:relative}
+.post img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.post h3{font-size:clamp(23px,1.9vw,29px);margin:16px 0 8px}
+.post h3 a{text-decoration:none}
+.post h3 a::after{content:"";position:absolute;inset:0}
+.post:hover h3 a{text-decoration:underline;text-decoration-thickness:2px}
+.post .resumen{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+.post .clase{color:var(--gris);font-size:17px;margin-top:8px}
+.beneficio{margin:clamp(36px,4vw,56px) 0 0}
+
 /* Secciones y series */
 .par{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(24px,3.4vw,52px)}
 .par img{width:100%;aspect-ratio:3/2;object-fit:cover}
-.par h3{font-size:clamp(28px,3vw,44px);margin:20px 0 10px}
+.par h4{line-height:1.06}
+.par h3,.par h4{font-size:clamp(28px,3vw,44px);margin:20px 0 10px}
 .par .credito{margin-top:8px}
 .par .btn{margin-top:20px}
 
@@ -309,6 +339,8 @@ main>.titulo,.cima>.titulo{padding-block:clamp(28px,4vw,56px) 0}
   .fila,.fila.sin-foto{grid-template-columns:74px minmax(0,1fr)}
   .fila img{grid-column:2}
   .numero{grid-template-columns:104px minmax(0,1fr);gap:18px}
+  .edicion{grid-template-columns:minmax(0,1fr)}
+  .edicion .tapa{position:static;max-width:260px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tapa-libro,.naipe-giro,.fila img,.fila h3{transition:none!important}}
 /* De una página a otra se pasa con un fundido corto */

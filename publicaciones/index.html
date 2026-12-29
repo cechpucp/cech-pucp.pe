@@ -3,14 +3,14 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width,initial-scale=1">
-        <meta name="description" content="Cuadernos de investigación, boletines, artículos y reseñas del CECH.">
+        <meta name="description" content="Investigaciones, boletines y noticias del CECH, para leer gratis.">
         <title>Publicaciones | CECH</title>
         <!-- Lo que se ve al compartir el enlace en WhatsApp, LinkedIn y otras redes -->
         <meta property="og:type" content="website">
         <meta property="og:locale" content="es_PE">
         <meta property="og:site_name" content="Círculos de Estudios Chinos, PUCP">
         <meta property="og:title" content="Publicaciones | CECH">
-        <meta property="og:description" content="Cuadernos de investigación, boletines, artículos y reseñas del CECH.">
+        <meta property="og:description" content="Investigaciones, boletines y noticias del CECH, para leer gratis.">
         <meta property="og:url" content="https://cechpucp.github.io/cech-pucp.pe/publicaciones/">
         <meta property="og:image" content="https://cechpucp.github.io/cech-pucp.pe/assets/images/web/compartir.jpg">
         <meta property="og:image:width" content="1200">
@@ -32,8 +32,8 @@
                 <a href="../">Inicio</a>
                 <a href="../nosotros/">Nosotros</a>
                 <a href="../publicaciones/" class="active" aria-current="page">Publicaciones</a>
-                <a href="../convocatorias/">Convocatorias</a>
-                <a href="../equipo/">Equipo</a>
+                <a href="../eventos/">Eventos</a>
+                <a href="../convocatorias/">Participa</a>
             </nav>
         </header>
         <main id="contenido">
@@ -41,18 +41,24 @@
                 <div class="ancho titulo-grid">
                     <div>
                         <h1>Publicaciones</h1>
-                        <p>Cuadernos de investigación, boletines, artículos y reseñas. Todo se puede leer gratis.</p>
+                        <p>Todo se puede leer gratis.</p>
+                        <nav class="indice" aria-label="Partes de esta página">
+                            <a href="#investigaciones">Investigaciones</a>
+                            <a href="#boletin">Boletín</a>
+                            <a href="#noticias" hidden>Noticias</a>
+                        </nav>
                     </div>
                     <figure>
                         <img src="../assets/images/web/biblioteca-binhai.jpg" alt="Estantes curvos de la biblioteca Binhai, en Tianjin">
                     </figure>
                 </div>
             </section>
-            <!-- Los boletines marcados "Sí" en el cuadro del Drive se suman al final de esta lista -->
-            <section id="boletines">
+            <!-- Investigaciones: los cuadernos están aquí; los artículos, ensayos y reseñas salen del cuadro -->
+            <section id="investigaciones">
                 <div class="ancho">
-                    <div class="cab-seccion"><h2>Cuadernos y boletines</h2></div>
-                    <div class="numeros" data-cuadro="boletines">
+                    <div class="cab-seccion"><h2>Investigaciones</h2></div>
+                    <h3 class="subtitulo">Cuadernos</h3>
+                    <div class="numeros">
                         <article class="numero">
                             <a class="tapa" href="../docs/Cuaderno_01_China_Antigua_y_Medieval.pdf" target="_blank"><img src="../assets/images/cuaderno-antigua-medieval-01.png" alt="Portada del cuaderno China Antigua y Medieval, N.º 1"></a>
                             <div>
@@ -84,32 +90,41 @@
                             </div>
                         </article>
                     </div>
-                </div>
-            </section>
-            <!-- Artículos, ensayos y reseñas: salen del cuadro del Drive -->
-            <section id="textos" data-vacia hidden style="padding-top:0">
-                <div class="ancho">
-                    <div class="cab-seccion"><h2>Artículos, ensayos y reseñas</h2></div>
-                    <div data-cuadro="textos"></div>
-                </div>
-            </section>
-            <section class="estante" id="series">
-                <div class="ancho">
-                    <div class="cab-seccion"><h2>Series de cuadernos</h2></div>
-                    <div class="par">
-                        <div>
-                            <a href="../publicaciones/serie-china-antigua/" tabindex="-1" aria-hidden="true"><img src="../assets/images/web/bronces.jpg" alt="Conjunto ritual de bronce, China, siglo XI a. C." loading="lazy"></a>
-                            <h3>China Antigua y Medieval</h3>
-                            <p>Investigaciones sobre la China antigua y medieval: historia, arqueología, instituciones, economía, religión y cultura material.</p>
-                            <a class="btn" href="../publicaciones/serie-china-antigua/">Ver la serie</a>
-                        </div>
-                        <div>
-                            <a href="../publicaciones/serie-microeconomia/" tabindex="-1" aria-hidden="true"><img src="../assets/images/web/red.jpg" alt="Visualización de una red de mil puntos conectados" loading="lazy"></a>
-                            <h3>Microeconomía Matemática, Conductual y de Redes</h3>
-                            <p>Análisis de la economía china con microeconomía, teoría de redes, herramientas cuantitativas y enfoques conductuales.</p>
-                            <a class="btn" href="../publicaciones/serie-microeconomia/">Ver la serie</a>
+                    <div id="textos" class="sub" data-vacia hidden>
+                        <h3 class="subtitulo">Artículos, ensayos y reseñas</h3>
+                        <div data-cuadro="textos"></div>
+                    </div>
+                    <div id="series" class="sub">
+                        <h3 class="subtitulo">Series de cuadernos</h3>
+                        <div class="par">
+                            <div>
+                                <a href="../publicaciones/serie-china-antigua/" tabindex="-1" aria-hidden="true"><img src="../assets/images/web/bronces.jpg" alt="Conjunto ritual de bronce, China, siglo XI a. C." loading="lazy"></a>
+                                <h4>China Antigua y Medieval</h4>
+                                <p>Investigaciones sobre la China antigua y medieval: historia, arqueología, instituciones, economía, religión y cultura material.</p>
+                                <a class="btn" href="../publicaciones/serie-china-antigua/">Ver la serie</a>
+                            </div>
+                            <div>
+                                <a href="../publicaciones/serie-microeconomia/" tabindex="-1" aria-hidden="true"><img src="../assets/images/web/red.jpg" alt="Visualización de una red de mil puntos conectados" loading="lazy"></a>
+                                <h4>Microeconomía Matemática, Conductual y de Redes</h4>
+                                <p>Análisis de la economía china con microeconomía, teoría de redes, herramientas cuantitativas y enfoques conductuales.</p>
+                                <a class="btn" href="../publicaciones/serie-microeconomia/">Ver la serie</a>
+                            </div>
                         </div>
                     </div>
+                </div>
+            </section>
+            <!-- Boletín: cada edición y sus artículos salen del cuadro. Un artículo va con su edición si su enlace es del mismo PDF -->
+            <section class="estante" id="boletin" data-vacia hidden>
+                <div class="ancho" id="boletines">
+                    <div class="cab-seccion"><h2>Boletín</h2></div>
+                    <div class="ediciones" data-cuadro="boletines"></div>
+                </div>
+            </section>
+            <!-- Noticias: aparece cuando el cuadro tenga una fila de tipo "Noticia" -->
+            <section id="noticias" data-vacia hidden>
+                <div class="ancho">
+                    <div class="cab-seccion"><h2>Noticias</h2></div>
+                    <div class="posts" data-cuadro="noticias"></div>
                 </div>
             </section>
         </main>

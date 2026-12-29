@@ -3,14 +3,14 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width,initial-scale=1">
-        <meta name="description" content="Fechas, etapas y enlace para postular al CECH, y los eventos que organiza.">
-        <title>Convocatorias y eventos | CECH</title>
+        <meta name="description" content="Fechas, etapas y enlace para postular al CECH, y qué se hace en el Círculo.">
+        <title>Participa | CECH</title>
         <!-- Lo que se ve al compartir el enlace en WhatsApp, LinkedIn y otras redes -->
         <meta property="og:type" content="website">
         <meta property="og:locale" content="es_PE">
         <meta property="og:site_name" content="Círculos de Estudios Chinos, PUCP">
-        <meta property="og:title" content="Convocatorias y eventos | CECH">
-        <meta property="og:description" content="Fechas, etapas y enlace para postular al CECH, y los eventos que organiza.">
+        <meta property="og:title" content="Participa | CECH">
+        <meta property="og:description" content="Fechas, etapas y enlace para postular al CECH, y qué se hace en el Círculo.">
         <meta property="og:url" content="https://cechpucp.github.io/cech-pucp.pe/convocatorias/">
         <meta property="og:image" content="https://cechpucp.github.io/cech-pucp.pe/assets/images/web/compartir.jpg">
         <meta property="og:image:width" content="1200">
@@ -19,6 +19,8 @@
         <meta name="theme-color" content="#912324">
         <link href="../assets/images/CECH-ICON.png" rel="icon">
         <link rel="stylesheet" href="../assets/css/sitio.css">
+    <!-- Los eventos ahora tienen su propia página: el enlace antiguo sigue funcionando -->
+        <script>if (location.hash === "#eventos") location.replace("../eventos/");</script>
     </head>
     <body>
         <a class="saltar" href="#contenido">Ir al contenido</a>
@@ -32,16 +34,16 @@
                 <a href="../">Inicio</a>
                 <a href="../nosotros/">Nosotros</a>
                 <a href="../publicaciones/">Publicaciones</a>
-                <a href="../convocatorias/" class="active" aria-current="page">Convocatorias</a>
-                <a href="../equipo/">Equipo</a>
+                <a href="../eventos/">Eventos</a>
+                <a href="../convocatorias/" class="active" aria-current="page">Participa</a>
             </nav>
         </header>
         <main id="contenido">
             <section class="titulo">
                 <div class="ancho titulo-grid">
                     <div>
-                        <h1>Convocatorias y eventos</h1>
-                        <p>Fechas, etapas y enlace para postular. Más abajo están los eventos que hemos organizado.</p>
+                        <h1>Participa</h1>
+                        <p>Cómo entrar al Círculo y qué harás cuando estés dentro.</p>
                     </div>
                     <figure>
                         <img src="../assets/images/web/beijing-1991.jpg" alt="Avenida de Beijing con buses y bicicletas en 1991">
@@ -51,18 +53,24 @@
             <section>
                 <div class="ancho lista-llamados" data-cuadro="convocatorias"><p class="vacio">Cargando…</p></div>
             </section>
+            <section id="que-haras" style="padding-top:0">
+                <div class="ancho temas">
+                    <h2>Qué harás en el Círculo</h2>
+                    <div class="temas-lista">
+                        <div><b lang="zh">学</b><span lang="zh-Latn">xué</span><h3>Aprendes desde cero</h3><p>Con gente que ya pasó por ahí. No necesitas saber chino.</p></div>
+                        <div><b lang="zh">论</b><span lang="zh-Latn">lùn</span><h3>Discutes</h3><p>Casos y noticias reales de China y el Perú.</p></div>
+                        <div><b lang="zh">写</b><span lang="zh-Latn">xiě</span><h3>Publicas</h3><p>Lo que investigas sale con tu nombre.</p></div>
+                        <div><b lang="zh">办</b><span lang="zh-Latn">bàn</span><h3>Organizas</h3><p>Eventos con especialistas, junto con tu sección.</p></div>
+                    </div>
+                    <p class="entrada beneficio">Los miembros activos tienen 25 % de descuento en los cursos regulares de chino del Instituto Confucio PUCP.</p>
+                </div>
+            </section>
             <section class="estante" id="preguntas" data-vacia hidden>
                 <div class="ancho">
                     <div class="cab-seccion"><h2>Preguntas frecuentes</h2></div>
                     <div data-cuadro="preguntas"></div>
                     <!-- Solo aparece mientras hay una convocatoria abierta -->
                     <div class="acciones"><a class="btn btn-lleno" href="../convocatorias/" data-postular hidden>Postular</a></div>
-                </div>
-            </section>
-            <section id="eventos" data-vacia hidden>
-                <div class="ancho">
-                    <div class="cab-seccion"><h2>Eventos</h2></div>
-                    <div data-cuadro="eventos"></div>
                 </div>
             </section>
         </main>

@@ -3,14 +3,14 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width,initial-scale=1">
-        <meta name="description" content="Qué es el CECH, su misión, su visión y el trabajo de las secciones Derecho, Literatura y Economía.">
+        <meta name="description" content="Qué es el CECH, sus secciones Derecho, Literatura y Economía, y las personas a cargo.">
         <title>Nosotros | CECH</title>
         <!-- Lo que se ve al compartir el enlace en WhatsApp, LinkedIn y otras redes -->
         <meta property="og:type" content="website">
         <meta property="og:locale" content="es_PE">
         <meta property="og:site_name" content="Círculos de Estudios Chinos, PUCP">
         <meta property="og:title" content="Nosotros | CECH">
-        <meta property="og:description" content="Qué es el CECH, su misión, su visión y el trabajo de las secciones Derecho, Literatura y Economía.">
+        <meta property="og:description" content="Qué es el CECH, sus secciones Derecho, Literatura y Economía, y las personas a cargo.">
         <meta property="og:url" content="https://cechpucp.github.io/cech-pucp.pe/nosotros/">
         <meta property="og:image" content="https://cechpucp.github.io/cech-pucp.pe/assets/images/web/compartir.jpg">
         <meta property="og:image:width" content="1200">
@@ -32,8 +32,8 @@
                 <a href="../">Inicio</a>
                 <a href="../nosotros/" class="active" aria-current="page">Nosotros</a>
                 <a href="../publicaciones/">Publicaciones</a>
-                <a href="../convocatorias/">Convocatorias</a>
-                <a href="../equipo/">Equipo</a>
+                <a href="../eventos/">Eventos</a>
+                <a href="../convocatorias/">Participa</a>
             </nav>
         </header>
         <main id="contenido">
@@ -77,6 +77,17 @@
                         <div class="banner-caracter" data-archivo="jing" data-caracter="经"></div>
                     </div>
                 </section>
+                <section class="titulo" data-panel="equipo">
+                    <div class="ancho titulo-grid">
+                        <div>
+                            <h1>Equipo</h1>
+                            <p>Las personas a cargo del Círculo y los miembros de cada sección.</p>
+                        </div>
+                        <figure>
+                            <img loading="lazy" src="../assets/images/web/eventos/tlc-2025.jpg" alt="Grupo de personas del Círculo junto a los invitados de un conversatorio">
+                        </figure>
+                    </div>
+                </section>
             </div>
             <section>
                 <div class="ancho">
@@ -85,6 +96,7 @@
                         <button class="tab-btn" data-tab="derecho">Sección Derecho</button>
                         <button class="tab-btn" data-tab="literatura">Sección Literatura</button>
                         <button class="tab-btn" data-tab="economia">Sección Economía</button>
+                        <button class="tab-btn" data-tab="equipo">Equipo</button>
                     </div>
                     <div class="tab-panel active" data-panel="cech">
                         <div class="origen">
@@ -97,7 +109,7 @@
                             </div>
                         </div>
                         <div class="idea"><h2>Qué hacemos</h2><div><p data-dato="nosotros.hacemos">Nos reunimos para leer y discutir sobre China. Escribimos artículos, reseñas y boletines. Organizamos conversatorios, seminarios y cine-foros con especialistas, y compartimos lo aprendido en redes.</p>
-                            <div class="acciones"><a class="btn" href="../publicaciones/">Leer publicaciones</a><a class="btn" href="../convocatorias/#eventos">Ver eventos</a></div></div></div>
+                            <div class="acciones"><a class="btn" href="../publicaciones/">Leer publicaciones</a><a class="btn" href="../eventos/">Ver eventos</a></div></div></div>
                         <div class="idea"><h2>Misión</h2><p data-dato="nosotros.mision">El Círculo de Estudios Chinos (CECH) es una plataforma académico-estudiantil, integrada principalmente por estudiantes y egresados de la Pontificia Universidad Católica del Perú, dedicada al estudio, formación, investigación y divulgación interdisciplinaria sobre China. A través de sus secciones especializadas, busca construir una base académica progresiva para sus miembros, promoviendo el análisis jurídico, económico, social y cultural de China y sus vínculos con el Perú, América Latina y la región Asia-Pacífico. Asimismo, produce y difunde contenidos académicos y formativos de referencia desde una perspectiva comparada y contextualizada.</p></div>
                         <div class="idea"><h2>Visión</h2><p data-dato="nosotros.vision">Consolidarse como un espacio y plataforma académica de referencia nacional y regional en el estudio interdisciplinario sobre China, formando estudiantes, egresados y colaboradores capaces de generar, difundir y aplicar conocimiento especializado desde el Perú.</p></div>
                     </div>
@@ -142,6 +154,26 @@
                         <div class="de-seccion" data-vacia hidden>
                             <h2>Eventos y textos de la sección</h2>
                             <div data-cuadro="seccion" data-seccion="economia"></div>
+                        </div>
+                    </div>
+                    <div class="tab-panel" data-panel="equipo" id="panel-equipo">
+                        <div class="filter-bar">
+                            <button class="filter-btn active" data-filter="todos">Todos</button>
+                            <button class="filter-btn" data-filter="derecho">Derecho</button>
+                            <button class="filter-btn" data-filter="literatura">Literatura</button>
+                            <button class="filter-btn" data-filter="economia">Economía</button>
+                        </div>
+                        <div data-cuadro="equipo"><p class="vacio">Cargando…</p></div>
+                        <p class="vacio" id="equipo-vacio" hidden>Pronto publicaremos a las personas de esta sección.</p>
+                        <!-- Los cuadernos están aquí; los demás salen solos de la hoja Publicaciones del cuadro -->
+                        <div class="de-seccion">
+                            <h2>Quienes han escrito en el Círculo</h2>
+                            <div class="autores" data-cuadro="autores">
+                            <div>
+                                <h3>Alex Eusebio Canahualpa Martinez</h3>
+                                <ul><li><a href="../docs/Cuaderno_01_China_Antigua_y_Medieval.pdf" target="_blank">De soberanos históricos a memorias del pasado: los Tres Soberanos y Cinco Emperadores en la investigación actual</a></li><li><a href="../docs/Cuaderno_02_China_Antigua_y_Medieval.pdf" target="_blank">Adivinación y economía política en el Shang tardío</a></li><li><a href="../docs/Cuaderno_01.pdf" target="_blank">Introducción al contagio financiero en China mediante una red sintética multicapa</a></li></ul>
+                            </div>
+                        </div>
                         </div>
                     </div>
                 </div>
