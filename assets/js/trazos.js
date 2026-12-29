@@ -86,3 +86,36 @@ if (banners.length && !quieto) {
     });
   }, { passive: true });
 }
+
+// Participa, personas de fuera: el idioma y lo que cada quien quiere proponer.
+const externos = document.querySelector("#colabora");
+if (externos) {
+  const boton = externos.querySelector("#proponer"), aportes = [...externos.querySelectorAll(".aporte")];
+  const textos = [...externos.querySelectorAll("[data-en]")];
+  textos.forEach(e => { e.dataset.es = e.textContent; });
+  let idioma = "es", elegido = null;
+  const poner = () => {
+    externos.lang = idioma;
+    textos.forEach(e => { e.textContent = e.dataset[idioma]; });
+    if (elegido) boton.textContent = idioma === "en" ? elegido.dataset.botonEn : elegido.dataset.boton;
+    // El formulario se abre con la opción ya marcada. Sin formulario, el botón escribe un correo.
+    const f = externos.dataset.formulario;
+    if (f) boton.href = f + (elegido && externos.dataset[elegido.dataset.aporte] ? externos.dataset[elegido.dataset.aporte] : "");
+  };
+  externos.querySelectorAll("[data-idioma]").forEach(b => b.addEventListener("click", () => {
+    idioma = b.dataset.idioma;
+    externos.querySelectorAll("[data-idioma]").forEach(x => x.setAttribute("aria-pressed", x === b));
+    poner();
+  }));
+  aportes.forEach((b, i) => {
+    const c = b.querySelector(".aporte-caracter");
+    armar(c, c.dataset.archivo, c.dataset.caracter).then(() => alVer(c, () => setTimeout(escribir, i * 350, c))).catch(() => {});
+    b.addEventListener("click", () => {
+      elegido = b;
+      aportes.forEach(x => x.setAttribute("aria-pressed", x === b));
+      if (!quieto) escribir(c);
+      poner();
+    });
+  });
+  poner();
+}

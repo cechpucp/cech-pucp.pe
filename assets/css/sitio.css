@@ -359,6 +359,30 @@ main>.banner.bajo{min-height:300px}
 .temas-lista h3{margin:14px 0 6px}
 .de-seccion h2{margin-bottom:32px}
 
+/* Participa: personas de fuera de la PUCP */
+.aviso-externos{border-top:1px solid var(--linea);margin-top:40px;padding-top:22px;font-weight:700}
+.externos-cab{display:flex;gap:24px 48px;justify-content:space-between;align-items:flex-start}
+.externos h2{max-width:23ch}
+.externos .entrada{margin:26px 0 44px;max-width:52ch}
+.idiomas{display:flex;flex:none;border:2px solid var(--rojo)}
+.idiomas button{font:inherit;font-weight:700;font-size:18px;border:0;background:none;color:var(--rojo);padding:8px 16px 9px;cursor:pointer}
+.idiomas [aria-pressed=true]{background:var(--rojo);color:#fff}
+.aportes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:2px solid var(--rojo)}
+.aporte{font:inherit;text-align:left;background:#fff;color:var(--tinta);border:0;padding:clamp(20px,2.4vw,38px);cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;transition:background .3s,color .3s}
+.aporte+.aporte{border-left:2px solid var(--rojo)}
+.aporte strong{font-size:clamp(25px,2.2vw,34px);font-weight:800;line-height:1.08;margin:18px 0 8px}
+.aporte>span:last-child{line-height:1.4}
+.aporte-caracter{display:block;width:clamp(110px,13vw,200px);aspect-ratio:1}
+.aporte-caracter svg{display:block;width:100%}
+.aporte .trazo{fill:none;stroke:var(--rojo);stroke-width:190;stroke-linecap:round;stroke-linejoin:round;transition:stroke .3s}
+.aporte[aria-pressed=true]{background:var(--rojo);color:#fff}
+.aporte[aria-pressed=true] .trazo{stroke:#fff}
+.camino{list-style:none;counter-reset:paso;padding:0;margin:56px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px clamp(20px,2.6vw,44px)}
+.camino li{counter-increment:paso;border-top:2px solid var(--rojo);padding-top:16px}
+.camino li::before{content:counter(paso);font-weight:900;font-size:46px;line-height:1;color:var(--rojo)}
+.camino h3{margin:10px 0 6px}
+.externos-fin{margin-top:48px;display:grid;gap:14px;justify-items:start}
+
 /* Equipo */
 .equipo-grupo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:28px clamp(24px,4vw,64px);border-top:1px solid var(--linea);padding-block:clamp(32px,4vw,60px)}
 .equipo-grupo[hidden],.persona[hidden]{display:none}
@@ -434,6 +458,15 @@ main>.banner.bajo{min-height:300px}
   .reverso span{font-size:22px}.reverso b{font-size:17px}
   .equipo-grupo,.ficha,.pie>.ancho{grid-template-columns:minmax(0,1fr)}
   .equipo-grupo h2{position:static}
+  .externos-cab{flex-direction:column-reverse}
+  .aportes,.camino{grid-template-columns:minmax(0,1fr)}
+  .aporte{display:grid;grid-template-columns:92px minmax(0,1fr);column-gap:18px}
+  .aporte-caracter{width:92px;grid-row:1/3}
+  .aporte strong{margin-top:0}
+  .aporte+.aporte{border-left:0;border-top:2px solid var(--rojo)}
+  .camino li{display:grid;grid-template-columns:44px minmax(0,1fr)}
+  .camino li::before{grid-row:1/3}
+  .camino h3{margin-top:6px}
   .personas{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ficha .retrato{max-width:320px;width:100%}
   .banner>.ancho{grid-template-columns:minmax(0,1fr);align-items:end}

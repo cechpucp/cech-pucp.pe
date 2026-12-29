@@ -54,6 +54,7 @@
             </section>
             <section>
                 <div class="ancho lista-llamados" data-cuadro="convocatorias"><p class="vacio">Cargando…</p></div>
+                <div class="ancho"><p class="aviso-externos">¿No eres de la PUCP? <a href="#colabora">También puedes ser parte</a></p></div>
             </section>
             <section id="que-haras" style="padding-top:0">
                 <div class="ancho temas">
@@ -73,6 +74,44 @@
                     <div data-cuadro="preguntas"></div>
                     <!-- Solo aparece mientras hay una convocatoria abierta -->
                     <div class="acciones"><a class="btn btn-lleno" href="../convocatorias/" data-postular hidden>Postular</a></div>
+                </div>
+            </section>
+            <!-- Personas de fuera de la PUCP, del Perú o de otro país. El enlace del formulario va en data-formulario. -->
+            <section id="colabora" class="externos" data-formulario="">
+                <div class="ancho">
+                    <div class="externos-cab">
+                        <h2 data-en="Not at PUCP? You can still take part">¿No eres de la PUCP? También puedes ser parte</h2>
+                        <div class="idiomas"><button type="button" data-idioma="es" aria-pressed="true">Español</button><button type="button" data-idioma="en" lang="en" aria-pressed="false">English</button></div>
+                    </div>
+                    <p class="entrada" data-en="Whether you live in Peru or abroad: if you study China, work with it or know it first-hand, we would like to hear from you. What would you like to share?">Vivas en el Perú o en otro país: si estudias China, trabajas con ella o la conoces de cerca, queremos escucharte. ¿Qué te gustaría compartir?</p>
+                    <div class="aportes">
+                        <button type="button" class="aporte" aria-pressed="false" data-aporte="charla" data-boton="Proponer una charla" data-boton-en="Propose a talk">
+                            <span class="aporte-caracter" data-archivo="jiang" data-caracter="讲"></span>
+                            <strong data-en="A short online talk">Una charla virtual</strong>
+                            <span data-en="About 30 minutes plus questions, on a topic you know well.">Unos 30 minutos y luego preguntas, sobre un tema que conoces bien.</span>
+                        </button>
+                        <button type="button" class="aporte" aria-pressed="false" data-aporte="articulo" data-boton="Proponer un artículo" data-boton-en="Propose an article">
+                            <span class="aporte-caracter" data-archivo="xie" data-caracter="写"></span>
+                            <strong data-en="A short article">Un artículo corto</strong>
+                            <span data-en="An idea, a case or an experience about China, under your name.">Una idea, un caso o una experiencia sobre China, con tu nombre.</span>
+                        </button>
+                        <button type="button" class="aporte" aria-pressed="false" data-aporte="chino" data-boton="Proponer una práctica de chino" data-boton-en="Propose a practice session">
+                            <span class="aporte-caracter" data-archivo="liao" data-caracter="聊"></span>
+                            <strong data-en="A Chinese practice session">Una práctica de chino</strong>
+                            <span data-en="A session to talk with people who are learning.">Una sesión para conversar con quienes están aprendiendo.</span>
+                        </button>
+                    </div>
+                    <ol class="camino">
+                        <li><h3 data-en="You tell us who you are">Nos cuentas quién eres</h3><p data-en="You fill in a short form, in Spanish or English.">Llenas un formulario corto, en español o en inglés.</p></li>
+                        <li><h3 data-en="We read your profile">Leemos tu perfil</h3><p data-en="We see whether your topics match what we are studying this term.">Vemos si tus temas van con lo que estudiamos este ciclo.</p></li>
+                        <li><h3 data-en="We talk">Conversamos</h3><p data-en="A short video call, to get to know each other.">Una videollamada corta, para conocernos.</p></li>
+                        <li><h3 data-en="You take part">Participas</h3><p data-en="If your idea fits, we invite you and agree on the topic and date together.">Si tu propuesta encaja, te invitamos y acordamos juntos el tema y la fecha.</p></li>
+                    </ol>
+                    <div class="externos-fin">
+                        <a class="btn btn-lleno" id="proponer" href="mailto:cech-derecho@pucp.edu.pe" data-en="Tell us who you are">Cuéntanos quién eres</a>
+                        <p><span data-en="If the form does not open where you live, write to">Si el formulario no abre en tu país, escríbenos a</span> <a href="mailto:cech-derecho@pucp.edu.pe" data-dato="contacto.correo1">cech-derecho@pucp.edu.pe</a>.</p>
+                        <p data-en="This is a collaboration: members of the Círculo are from PUCP. Filling in the form does not guarantee an invitation.">Es una colaboración: los miembros del Círculo son de la PUCP. Llenar el formulario no asegura la invitación.</p>
+                    </div>
                 </div>
             </section>
         </main>
