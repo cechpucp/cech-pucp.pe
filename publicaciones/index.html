@@ -37,20 +37,23 @@
             </nav>
         </header>
         <main id="contenido">
-            <section class="titulo">
-                <div class="ancho titulo-grid">
+            <section class="banner estanteria active">
+                <div class="ancho">
                     <div>
                         <h1>Publicaciones</h1>
-                        <p>Todo se puede leer gratis.</p>
+                        <p>Saca un libro del estante. Todo se puede leer gratis.</p>
                         <nav class="indice" aria-label="Partes de esta página">
                             <a href="#investigaciones">Investigaciones</a>
                             <a href="#boletin">Boletín</a>
                             <a href="#noticias" hidden>Noticias</a>
                         </nav>
                     </div>
-                    <figure>
-                        <img src="../assets/images/web/biblioteca-binhai.jpg" alt="Estantes curvos de la biblioteca Binhai, en Tianjin">
-                    </figure>
+                </div>
+                <!-- Cada lomo es una publicación de verdad: los cuadernos están aquí, lo demás sale del cuadro -->
+                <div class="repisa" data-cuadro="lomos">
+                    <a class="lomo granate" href="../docs/Cuaderno_01_China_Antigua_y_Medieval.pdf" target="_blank"><span>De soberanos históricos a memorias del pasado</span></a>
+                    <a class="lomo granate" href="../docs/Cuaderno_02_China_Antigua_y_Medieval.pdf" target="_blank"><span>Adivinación y economía política en el Shang tardío</span></a>
+                    <a class="lomo petroleo" href="../docs/Cuaderno_01.pdf" target="_blank"><span>Introducción al contagio financiero en China</span></a>
                 </div>
             </section>
             <!-- Investigaciones: los cuadernos están aquí; los artículos, ensayos y reseñas salen del cuadro -->
@@ -148,6 +151,7 @@
                 </div>
             </div>
         </footer>
+        <script src="../assets/js/trazos.js"></script>
         <script src="../assets/js/main.js"></script>
         <script src="../assets/js/cuadro.js"></script>
     </body>

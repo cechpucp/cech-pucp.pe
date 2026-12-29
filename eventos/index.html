@@ -37,16 +37,16 @@
             </nav>
         </header>
         <main id="contenido">
-            <section class="titulo">
-                <div class="ancho titulo-grid">
+            <section class="banner cinta active">
+                <!-- Las fotos y afiches de los eventos del cuadro, en dos filas que se cruzan -->
+                <div class="cintas" data-cuadro="cintas"></div>
+                <div class="ancho">
                     <div>
                         <h1>Eventos</h1>
-                        <p>Conversatorios, seminarios y proyecciones de películas sobre China y su relación con el Perú.</p>
+                        <p>Conversatorios, seminarios y películas sobre China.</p>
                     </div>
-                    <figure>
-                        <img src="../assets/images/web/eventos/controversias-2019.jpg" alt="Personas del Círculo e invitados junto al afiche de un seminario">
-                    </figure>
                 </div>
+                <button class="pausa" type="button" hidden>Detener</button>
             </section>
             <!-- Un evento pasa solo de "Próximos" a "Lo que ya hicimos" al día siguiente de su fecha -->
             <section id="proximos" data-vacia hidden style="padding-bottom:0">
@@ -81,6 +81,7 @@
                 </div>
             </div>
         </footer>
+        <script src="../assets/js/trazos.js"></script>
         <script src="../assets/js/main.js"></script>
         <script src="../assets/js/cuadro.js"></script>
     </body>

@@ -58,12 +58,20 @@ if (matchMedia("(hover:none)").matches) {
 // Banner de cada sección: el carácter se escribe al abrirla y la imagen se mueve despacio al bajar.
 const banners = [...document.querySelectorAll(".banner")];
 banners.forEach(b => {
-  const c = b.querySelector(".banner-caracter");
-  armar(c, c.dataset.archivo, c.dataset.caracter).then(() => {
-    if (b.classList.contains("active") && !quieto) escribir(c);
+  const cajas = [...b.querySelectorAll(".banner-caracter")];
+  const todos = () => cajas.forEach((c, i) => {
+    clearTimeout(c.turno);
+    c.classList.add("espera");
+    c.turno = setTimeout(() => { c.classList.remove("espera"); escribir(c); }, i * 1000);
+  });
+  Promise.all(cajas.map(c => armar(c, c.dataset.archivo, c.dataset.caracter))).then(() => {
+    if (b.classList.contains("active") && !quieto) todos();
   }).catch(() => {});
+  let abierto = b.classList.contains("active");
   new MutationObserver(() => {
-    if (b.classList.contains("active") && !quieto) escribir(c);
+    const ahora = b.classList.contains("active");
+    if (ahora && !abierto && !quieto) todos();
+    abierto = ahora;
   }).observe(b, { attributes: true, attributeFilter: ["class"] });
 });
 if (banners.length && !quieto) {

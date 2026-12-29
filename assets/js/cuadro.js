@@ -187,6 +187,7 @@
     ]);
   }
 
+  const corto = t => { const [c, ...resto] = t.split(/[:,] /); return c.length > 5 || !resto.length ? c : resto[0][0].toUpperCase() + resto[0].slice(1); };
   const porVenir = o => {
     const lima = new Date(Date.now() - 5 * 3600e3);
     return o.dia && o.dia >= new Date(lima.getUTCFullYear(), lima.getUTCMonth(), lima.getUTCDate());
@@ -242,6 +243,33 @@
           ])
         ]);
       }));
+    },
+    // Banner de Publicaciones: un lomo por cada texto del cuadro.
+    async lomos(caja) {
+      const { ediciones, sueltos } = porEdicion(await hoja("Publicaciones"));
+      const l = [...ediciones.flatMap(e => [e.o, ...e.trae]), ...sueltos.filter(o => simple(o.tipo) !== "noticia")];
+      const tonos = ["blanco", "ambar", "blanco", "granate", "blanco", "petroleo"];
+      caja.append(...l.slice(0, 13).map((o, i) => enlace(destino(o),
+        "lomo " + (simple(o.tipo) === "boletin" ? "azul" : tonos[i % tonos.length]), el("span", "", corto(o.titulo)))));
+      [...caja.children].forEach((e, i) => e.style.setProperty("--n", i));
+    },
+    // Banner de Eventos: dos filas con las imágenes de los eventos, que se mueven en sentido contrario.
+    async cintas(caja) {
+      const l = recientes(await hoja("Eventos")).filter(o => o.imagen).slice(0, 12);
+      if (l.length < 4) return;
+      const mitad = Math.ceil(l.length / 2);
+      const foto = (o, copia) => {
+        const i = imagen(o.imagen), a = enlace(destino(o), "", i);
+        i.loading = "eager";
+        if (copia) { a.tabIndex = -1; a.setAttribute("aria-hidden", "true"); } else a.setAttribute("aria-label", o.titulo);
+        return a;
+      };
+      caja.replaceChildren(...[l.slice(0, mitad), l.slice(mitad)].map(f =>
+        el("div", "", [...f.map(o => foto(o)), ...f.map(o => foto(o, 1)), ...f.map(o => foto(o, 1)), ...f.map(o => foto(o, 1))])));
+      const b = document.querySelector(".pausa");
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      b.hidden = false;
+      b.addEventListener("click", () => { b.textContent = caja.classList.toggle("quieta") ? "Mover" : "Detener"; });
     },
     async proximos(caja) {
       llenar(caja, filas(recientes(await hoja("Eventos")).filter(porVenir).reverse()));
@@ -374,7 +402,7 @@
   const partes = [...document.querySelectorAll("[data-cuadro]")].map(caja => {
     const v = caja.dataset.cuadro;
     return vistas[v](caja).catch(() => {
-      if (v === "autores" || caja.closest("[data-vacia]")) return;
+      if (["autores", "lomos", "cintas"].includes(v) || caja.closest("[data-vacia]")) return;
       const aviso = vacio("No se pudo cargar esta parte. Vuelve a intentarlo en unos minutos");
       if (v === "convocatorias") aviso.append(" o mira las fechas en ", enlace("https://www.instagram.com/cechpucp/", "", "nuestro Instagram"));
       aviso.append(".");
