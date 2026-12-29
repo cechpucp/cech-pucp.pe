@@ -380,7 +380,13 @@ main>.banner.bajo{min-height:300px}
 .ficha{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(28px,6vw,110px);align-items:start}
 .ficha h1{font-size:clamp(46px,5.6vw,90px)}
 .ficha .cargo{font-size:clamp(21px,1.8vw,27px);margin-top:12px}
-.temas-persona{list-style:none;padding:0;margin:26px 0 0;display:flex;flex-wrap:wrap;gap:4px 24px;font-weight:700}
+.temas-persona{list-style:none;padding:0;margin:24px 0 0;display:flex;flex-wrap:wrap;gap:4px 24px;font-weight:700}
+.persona .temas-persona{margin-top:12px;gap:2px 16px;font-size:18px;position:relative;z-index:1;width:fit-content}
+.temas-persona a{color:inherit;text-underline-offset:4px;display:inline-block;padding-block:3px}
+.temas-persona a:hover{color:var(--rojo)}
+.correo{display:inline-block;margin-top:16px;overflow-wrap:anywhere}
+.personas.tema{margin-top:36px}
+.tema-textos{margin:64px 0 24px}
 .presenta{margin-top:26px;font-size:21px}
 .presenta p+p{margin-top:16px}
 .suyos{border-top:1px solid var(--linea);margin-top:40px;padding-top:24px}

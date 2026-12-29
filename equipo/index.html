@@ -19,8 +19,8 @@
         <meta name="theme-color" content="#912324">
         <link href="../assets/images/CECH-ICON.png" rel="icon">
         <link rel="stylesheet" href="../assets/css/sitio.css">
-    <!-- Perfil de una persona: equipo/?p=nombre. Sin nombre, lleva a la pestaña Equipo de Nosotros. -->
-        <script>if (!new URLSearchParams(location.search).get("p")) location.replace("../nosotros/#equipo");</script>
+    <!-- Perfil de una persona: equipo/?p=nombre. Personas y textos de un tema: equipo/?tema=nombre. Sin nada, lleva a la pestaña Equipo de Nosotros. -->
+        <script>if (!/[?&](p|tema)=./.test(location.search)) location.replace("../nosotros/#equipo");</script>
     </head>
     <body>
         <a class="saltar" href="#contenido">Ir al contenido</a>

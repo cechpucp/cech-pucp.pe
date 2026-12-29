@@ -7,7 +7,7 @@
   const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto",
     "setiembre", "octubre", "noviembre", "diciembre"];
   // Dónde empiezan los títulos de cada hoja (arriba están las instrucciones).
-  const rangos = { Publicaciones: "A5:J", Eventos: "A5:H", Convocatorias: "A5:G", Equipo: "A5:H", Preguntas: "A5:C", Datos: "A1:B" };
+  const rangos = { Publicaciones: "A5:J", Eventos: "A5:H", Convocatorias: "A5:G", Equipo: "A5:I", Preguntas: "A5:C", Datos: "A1:B" };
   const memoria = {};
 
   // --- Lectura ---
@@ -208,9 +208,16 @@
   const GRUPOS = [["Asesoría", /^asesor/], ["Coordinación", /^co ?-?coordinador|^coordinador/], ["Antiguos", /antigu/],
     ["Nuevos", /nuev/], ["Colaboradores", /colaborador/], ["Miembros", /./]];
   const grupoDe = o => (GRUPOS.find(g => g[1].test(simple(o.cargo) || "miembro")) || GRUPOS[5])[0];
-  const quien = o => simple(o.nombre).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const clave = t => simple(t).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const quien = o => clave(o.nombre);
+  // Las palabras clave de cada persona; al tocar una se ve quién y qué textos la comparten.
+  const temasDe = o => (o.temas || "").split(/\s*[,;\n]\s*/).filter(Boolean);
+  const listaTemas = o => temasDe(o).length && el("ul", "temas-persona",
+    temasDe(o).map(t => el("li", "", enlace(RAIZ + "equipo/?tema=" + clave(t), "", t))));
+  // El correo sale solo si está escrito en el cuadro.
+  const correoDe = o => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(o.correo || "") && enlace("mailto:" + o.correo, "correo", o.correo);
   const cargo = o => [o.cargo, !/^todo/.test(simple(o.seccion)) && o.seccion && "Sección " + o.seccion].filter(Boolean).join(", ");
-  const tienePerfil = o => o.presentacion || o.temas;
+  const tienePerfil = o => o.presentacion || o.temas || o.correo;
   // La foto; mientras no haya, las iniciales.
   function retrato(o) {
     const caja = el("div", "retrato");
@@ -221,6 +228,37 @@
     i.onerror = () => caja.replaceChildren(letras());
     caja.append(i);
     return caja;
+  }
+
+  function persona(o) {
+    const t = el("article", "persona", [
+      retrato(o),
+      el("h3", "", tienePerfil(o) ? enlace(RAIZ + "equipo/?p=" + quien(o), "", o.nombre) : o.nombre),
+      el("p", "cargo", cargo(o)),
+      o.perfil && el("p", "perfil", o.perfil),
+      listaTemas(o)
+    ]);
+    t.dataset.seccion = simple(o.seccion);
+    return t;
+  }
+  // Todo lo que comparte un tema: personas que lo eligieron y textos o eventos que lo mencionan.
+  async function porTema(caja, id) {
+    const gente = (await hoja("Equipo")).filter(o => temasDe(o).some(t => clave(t) === id));
+    const nombre = gente.length && temasDe(gente[0]).find(t => clave(t) === id);
+    const volver = el("div", "acciones", enlace(RAIZ + "nosotros/#equipo", "btn", "Ver a todo el equipo"));
+    if (!nombre) { caja.replaceChildren(vacio("Todavía no hay nadie con este tema."), volver); return; }
+    document.title = nombre + " | CECH";
+    const palabras = id.split("-").filter(p => p.length > 3);
+    const todo = [...await hoja("Publicaciones").catch(() => []), ...await hoja("Eventos").catch(() => [])];
+    const textos = recientes(todo.filter(x => {
+      const t = " " + clave([x.titulo, x.resumen, x.texto].join(" ")).replace(/-/g, " ");
+      return palabras.length && palabras.every(p => t.includes(" " + p));
+    }));
+    caja.replaceChildren(
+      el("h1", "", nombre),
+      el("div", "personas tema", gente.map(persona)),
+      ...(textos.length ? [el("h2", "tema-textos", "Textos y eventos sobre este tema"), ...filas(textos)] : []),
+      volver);
   }
 
   const vistas = {
@@ -321,34 +359,26 @@
       const quienes = GRUPOS.map(([nombre]) => [nombre, l.filter(o => grupoDe(o) === nombre)]).filter(g => g[1].length);
       caja.replaceChildren(...quienes.map(([nombre, gente]) => el("section", "equipo-grupo", [
         el("h2", "", nombre),
-        el("div", "personas", gente.map(o => {
-          const t = el("article", "persona", [
-            retrato(o),
-            el("h3", "", tienePerfil(o) ? enlace(RAIZ + "equipo/?p=" + quien(o), "", o.nombre) : o.nombre),
-            el("p", "cargo", cargo(o)),
-            o.perfil && el("p", "perfil", o.perfil)
-          ]);
-          t.dataset.seccion = simple(o.seccion);
-          return t;
-        }))
+        el("div", "personas", gente.map(persona))
       ])));
     },
     // El perfil de una persona: equipo/?p=nombre-apellido
     async persona(caja) {
-      const id = new URLSearchParams(location.search).get("p");
+      const q = new URLSearchParams(location.search), id = q.get("p");
+      if (q.get("tema")) { await porTema(caja, q.get("tema")); return; }
       const o = (await hoja("Equipo")).find(x => quien(x) === id);
       const volver = enlace(RAIZ + "nosotros/#equipo", "btn", "Ver a todo el equipo");
       if (!o) { caja.replaceChildren(vacio("No encontramos a esta persona."), volver); return; }
       document.title = o.nombre + " | CECH";
       const suyos = recientes(await hoja("Publicaciones").catch(() => []))
         .filter(x => (x.autor || "").split(/\s*[,;]\s*|\s+y\s+/).some(n => simple(n) === simple(o.nombre)));
-      const temas = (o.temas || "").split(/\s*[,;\n]\s*/).filter(Boolean);
       caja.replaceChildren(el("article", "ficha", [
         retrato(o),
         el("div", "", [
           el("h1", "", o.nombre),
           el("p", "cargo", cargo(o)),
-          temas.length && el("ul", "temas-persona", temas.map(t => el("li", "", t))),
+          listaTemas(o),
+          correoDe(o),
           el("div", "presenta", parrafos(o.presentacion || o.perfil)),
           suyos.length && el("div", "suyos", [el("h2", "", "Sus textos en el Círculo"),
             el("ul", "", suyos.map(x => el("li", "", enlace(destino(x), "", x.titulo))))]),
